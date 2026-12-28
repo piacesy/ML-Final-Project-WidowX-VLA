@@ -17,7 +17,7 @@ TEAL='#007566'
 MUTED='#637784'
 INK='#1F3445'
 GRID='#D5E0E5'
-fontfile=Path(fm.findfont('Noto Sans CJK SC',fallback_to_default=False))
+fontfile=Path(fm.findfont(fm.FontProperties(family=['Noto Sans CJK SC','Noto Sans SC','Noto Sans CJK JP']),fallback_to_default=False))
 fm.fontManager.addfont(str(fontfile))
 plt.rcParams.update({'font.family':[fm.FontProperties(fname=str(fontfile)).get_name(),'DejaVu Sans'],
     'font.size':8.0, 'text.color':INK, 'axes.labelcolor':INK,'xtick.color':MUTED,
@@ -118,7 +118,7 @@ def cubes():
     limit=float(data[0]['xy_limit_mm'])
     ax.axhspan(0,limit,facecolor='#ECF3F4')
     ax.axhline(limit,lw=.82,ls='--',color=MUTED)
-    for num,label,col in [('0001','0001  末步失败',ORANGE),('0022','0022  末步成功',BLUE)]:
+    for num,label,col in [('0001','末步失败',ORANGE),('0022','末步成功',BLUE)]:
         d=[v for v in data if v['state_id'].endswith(num)]
         steps=[int(i['step']) for i in d]
         dist=[float(i['xy_mm']) for i in d]
