@@ -56,7 +56,32 @@ source final_pj/scripts/env.sh
 
 安装脚本固定 INT-ACT、LeRobot、SimplerEnv、ManiSkill2_real2sim 和 OpenVLA 源码版本，并应用 [INT-ACT 补丁](final_pj/patches/intact.patch)及 [LeRobot 补丁](final_pj/patches/lerobot.patch)。每个环境使用 uv 管理的 Python 3.10.12。建议在全新克隆中安装，避免旧配置和数据干扰。
 
-### 下载公开预训练权重和 Bridge
+### 直接评测课程 Final（P3）
+
+[Hugging Face 模型页](https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3)提供 [P3 权重及配套文件](https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3/tree/07a7284a68472dfab120df7c6326d2f094c56ff2)。在完成上面的环境安装后，执行以下命令即可单独评测 P3。无需下载 Bridge 训练集、原始 π₀ 权重或 P1。PaliGemma 分词器需要按 Google 发布页的访问要求单独取得。
+
+```bash
+source final_pj/scripts/env.sh
+"$TRAIN_PY" final_pj/scripts/download_p3.py
+"$TRAIN_PY" final_pj/submission/b_class/download_assets.py tokenizer
+"$SIM_PY" final_pj/stage2/matched_eval_queue.py --suite smoke --models P3 \
+  --gpus 0 --output final_pj/results/smoke_P3 --run
+"$SIM_PY" final_pj/stage2/matched_eval_queue.py --suite stage2 --models P3 \
+  --gpus 0 --output final_pj/results/p3_eval --run
+```
+
+第一个评测命令只运行一个开发摆位。第二个命令覆盖 120 个四任务正式摆位。第 5 节给出与 P0 的配对评测方法。若需从头训练 P3，请选择另一份全新的工作目录，避免与下载目录冲突。
+
+| 推理文件 | 用途 |
+|---|---|
+| [model.safetensors](https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3/resolve/07a7284a68472dfab120df7c6326d2f094c56ff2/model.safetensors?download=true) | 6,476,228,128 字节的 P3 推理权重 |
+| `config.json` | 训练 P3 时的模型配置与学习率参数 |
+| `model.json` | 评测使用的共用模型模板 |
+| `bridge_statistics.json` | Bridge 状态和动作的归一化统计量 |
+
+[下载脚本](final_pj/scripts/download_p3.py)使用固定版本 `07a7284a68472dfab120df7c6326d2f094c56ff2`，将文件保存到 `checkpoints/course-a-pi0-stage2-P3`，对比[权重清单](report/evidence/main/P3.json)中的字节数与 SHA-256。已有目录只读校验。若下载中断，重新运行同一命令可继续使用临时目录。离线核查已有下载可执行 `python final_pj/scripts/download_p3.py --check-only`。请保留项目的 INT-ACT 与 LeRobot 补丁，确保策略按训练时的结构加载。
+
+### 从头训练所需的预训练权重和 Bridge
 
 ```bash
 "$TRAIN_PY" final_pj/submission/b_class/download_assets.py base
@@ -121,7 +146,7 @@ bash final_pj/scripts/run_openvla_full_queue.sh
 
 ## 6. 失败阶段补充实验
 
-完整重训需要历史 P1、P2、P3 和教师的原始轨迹数组。原始数组和微调权重未随仓库分发。下列流程对历史数据规模、三元组数量和事件复放做严格检查，重新采集的示范可能无法满足这些条件。仅复核原实验时请使用第一节的 `verify_plans.py`。
+完整重训需要历史 P1、P2、P3 和教师的原始轨迹数组。P3 可从 Hugging Face 下载。原始数组和 P1、P2 等其他微调权重未随仓库分发。下列流程对历史数据规模、三元组数量和事件复放做严格检查，重新采集的示范可能无法满足这些条件。仅复核原实验时请使用第一节的 `verify_plans.py`。
 
 ```bash
 "$TRAIN_PY" final_pj/stage2/pi0_runs.py --register

@@ -30,7 +30,11 @@
 \label{sec:repro}
 \emphhead{实验记录} 主实验包括四任务 $10\times120$ 局和早期两任务 $4\times20$ 局，合计 1,280 局。补充实验包括 13 次独立续训后的 1,560 局配对复测与固定权重的 748 局分层验证。共核对 3,588 条模型执行记录，执行异常为 0。教师采集和动作回放另计。各模型共用摆位。
 
-\emphhead{代码与权重} \href{\CodeURL}{项目仓库}提供训练和评测脚本、预训练权重版本与复现实验的步骤。P3 选定第 500 步，权重文件 SHA-256 前缀为 \texttt{74a44592}。仓库附完整校验值，不含微调权重和训练数据。推理使用 INT-ACT、LeRobot、PaliGemma 分词器和 Bridge 统计量。
+\emphhead{代码与权重} 训练、评测和复算脚本见\href{\CodeURL}{课程项目仓库}，原实验代码发布版本为 \texttt{1809bbf}。\par
+\url{https://github.com/piacesy/ML-Final-Project-WidowX-VLA}\par
+课程 Final 取 P3 第 500 步。可\href{\WeightURL}{直接下载推理权重}（\mbox{6.48~GB}），SHA-256 前缀为 \texttt{74a44592}。\href{\ModelURL}{模型页}提供配套配置、Bridge 统计量及加载说明。\par
+\url{https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3}\par
+推理使用项目固定版本的 INT-ACT、LeRobot 和单独取得的 PaliGemma 分词器。
 
 \emphhead{核查方式} 在项目根目录运行 \texttt{python}~\nolinkurl{report/verify.py} 可在 CPU 上复算统计结果。\nolinkurl{report/evidence/main/} 保存初态、逐回合结果和训练日志摘录，\nolinkurl{report/evidence/supplement/} 保存分层验证、跨种子配对及回放记录。图~\ref{fig:cases} 的六个编号链接至\href{\CodeURL/tree/main/report/videos}{案例录像}。
 

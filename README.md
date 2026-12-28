@@ -2,13 +2,23 @@
 
 **固定训练预算后，用仿真示范替换约五分之一的真实数据，能让机械臂多完成多少任务？**
 
-[阅读中文报告（PDF，8 页）](report/report.pdf) · [复现实验](REPRODUCE.md) · [逐回合结果](report/evidence/main/episodes.csv) · [六段录像](report/videos) · [LaTeX 源码](report/main.tex)
+[阅读中文报告（PDF，8 页）](report/report.pdf) · [下载 P3 权重](https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3) · [复现实验](REPRODUCE.md) · [逐回合结果](report/evidence/main/episodes.csv) · [六段录像](report/videos) · [LaTeX 源码](report/main.tex)
 
 我们用 BridgeData V2 真实示范微调两种视觉语言动作模型，在 SimplerEnv 中对同一组 WidowX 摆位逐一比较。保持父权重和续训预算一致，加入成功仿真示范后，π₀ 多完成 **10/120** 局，OpenVLA 多完成 **21/120** 局。两者提升最多的任务都是胡萝卜放盘。所有结果均来自仿真，尚未进行实机测试。
 
 <p align="center"><img src="report/figures/net_success.png" width="670" alt="混合训练相对纯真实续训净增加的成功数，按四项任务分别统计"></p>
 
-## 先复核结果
+## 下载课程 Final 权重
+
+[P3 第 500 步的完整推理文件](https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3/tree/07a7284a68472dfab120df7c6326d2f094c56ff2)已发布到 Hugging Face。包含 [model.safetensors（6.48 GB）](https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3/resolve/07a7284a68472dfab120df7c6326d2f094c56ff2/model.safetensors?download=true)、模型配置和 Bridge 统计量。无需下载 P1。仅复核已记录的结果可以跳过下载。
+
+```bash
+python final_pj/scripts/download_p3.py
+```
+
+下载需要 `huggingface_hub`，脚本固定发布版本并按[原实验清单](report/evidence/main/P3.json)校验四个文件。已有相同目录时只执行校验。新评测需要单独准备分词器和仿真环境，详见[加载与评测步骤](REPRODUCE.md)。
+
+## 在本地复核结果
 
 在仓库根目录运行以下命令。Python 3.10 或更高版本的标准库即可，无需模型权重、GPU 或网络。请保留 Python 的断言检查。
 
@@ -34,7 +44,7 @@ python final_pj/stage2/matched_eval_queue.py --check
 
 P4 和 F4 分别从公开权重出发，按[完全相同的顺序](report/evidence/main/bridge_starts.csv)读取 128,000 个 Bridge 起点，关闭随机增强。两组分别完成 17 局和 19 局，仅有 3 局共同成功。相近的总分掩盖了不同的任务特长。
 
-π₀ 预测四步连续动作，使用机器人状态。OpenVLA 预测一步的七个动作词元。真实轨迹首帧保留在 OpenVLA 的输入序列中，训练时屏蔽该行损失。仿真首帧有实际控制命令，保留监督。两者有效监督量不同，详见[分片统计](report/evidence/main/P4_F4_labels.csv)和[完整训练记录](report/evidence/main/training.csv)。
+π₀ 预测四步连续动作，使用机器人状态。OpenVLA 预测一步的七个动作词元。真实轨迹首帧保留在 OpenVLA 的输入序列中，训练时屏蔽该行损失。仿真首帧有实际控制命令，保留监督。两者有效监督量不同，详见[分片统计](report/evidence/main/P4_F4_labels.csv)和[训练记录](report/evidence/main/training.csv)。
 
 ## 方向三 · 提升能否覆盖四项任务
 
@@ -78,4 +88,4 @@ P4 和 F4 分别从公开权重出发，按[完全相同的顺序](report/eviden
 - 模型来自 [LeRobot π₀](https://huggingface.co/lerobot/pi0_old) 和 [OpenVLA](https://huggingface.co/openvla/openvla-7b)。训练与评测使用 [INT-ACT](https://github.com/ai4ce/INT-ACT)、[OpenVLA](https://github.com/openvla/openvla)、[SimplerEnv](https://github.com/simpler-env/SimplerEnv) 及其依赖。固定版本见[安装脚本](final_pj/scripts/setup.sh)和[来源清单](report/evidence/main/sources.json)。
 - 中文报告使用 CVPR 2027 作者模板。文末说明了大语言模型的辅助范围，参考文献见 [main.bib](report/main.bib)。
 
-本仓库提供匿名报告、实验代码、配置、数据索引、结果和选取的录像。完整 Bridge 数据、仿真训练轨迹和微调权重不随仓库分发。[P3 文件清单](report/evidence/main/P3.json)提供校验值。
+本仓库提供匿名报告、实验代码、配置、数据索引、结果和选取的录像。P3 通过 Hugging Face 单独分发。完整 Bridge 数据、仿真训练轨迹和其他实验的微调权重未随仓库发布。[P3 文件清单](report/evidence/main/P3.json)提供校验值。

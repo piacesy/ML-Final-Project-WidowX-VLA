@@ -51,3 +51,4 @@ __pycache__/
 *.synctex*
 *.fls
 *.fdb_latexmk
+huggingface.txt
