@@ -1,0 +1,5 @@
+left,right,both,left_only,right_only,neither
+P2,P3,11,12,22,75
+F2,F3,2,1,22,95
+P4,F4,3,14,16,87
+P0,P3,1,8,32,79

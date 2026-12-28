@@ -1,0 +1,158 @@
+[
+  {
+    "model": "P3",
+    "state_id": "0_formal_0000",
+    "task": "widowx_spoon_on_towel",
+    "success": 1,
+    "video": "videos/P3_0_formal_0000.mp4",
+    "sha256": "7593dfe52ddd9b499c1f0996485c53f518415f4fd56702b68d7ace60fa4b29b8",
+    "steps": 60,
+    "final_info": {
+      "elapsed_steps": 60,
+      "moved_correct_obj": true,
+      "moved_wrong_obj": false,
+      "is_src_obj_grasped": false,
+      "consecutive_grasp": false,
+      "src_on_target": true,
+      "episode_stats": {
+        "moved_correct_obj": true,
+        "moved_wrong_obj": false,
+        "is_src_obj_grasped": true,
+        "consecutive_grasp": true,
+        "src_on_target": true,
+        "source_intention": true
+      },
+      "success": true
+    }
+  },
+  {
+    "model": "P4",
+    "state_id": "1_formal_0000",
+    "task": "widowx_put_eggplant_in_basket",
+    "success": 0,
+    "video": "videos/P4_1_formal_0000.mp4",
+    "sha256": "9f9b99ecec4aed63778d617ad63782b2aac7565ed507b9c8ad75dfaa6cae918c",
+    "steps": 120,
+    "final_info": {
+      "elapsed_steps": 120,
+      "moved_correct_obj": false,
+      "moved_wrong_obj": false,
+      "is_src_obj_grasped": false,
+      "consecutive_grasp": false,
+      "src_on_target": false,
+      "episode_stats": {
+        "moved_correct_obj": false,
+        "moved_wrong_obj": false,
+        "is_src_obj_grasped": true,
+        "consecutive_grasp": false,
+        "src_on_target": false,
+        "source_intention": true
+      },
+      "success": false
+    }
+  },
+  {
+    "model": "F4",
+    "state_id": "1_formal_0000",
+    "task": "widowx_put_eggplant_in_basket",
+    "success": 1,
+    "video": "videos/F4_1_formal_0000.mp4",
+    "sha256": "16885516cb4982d77f71df9de96f8a8f2fb4ff61a37ddc2485f70aa162f601fa",
+    "steps": 120,
+    "final_info": {
+      "elapsed_steps": 120,
+      "moved_correct_obj": true,
+      "moved_wrong_obj": false,
+      "is_src_obj_grasped": false,
+      "consecutive_grasp": false,
+      "src_on_target": true,
+      "episode_stats": {
+        "moved_correct_obj": true,
+        "moved_wrong_obj": false,
+        "is_src_obj_grasped": true,
+        "consecutive_grasp": true,
+        "src_on_target": true,
+        "source_intention": true
+      },
+      "success": true
+    }
+  },
+  {
+    "model": "F2",
+    "state_id": "2_formal_0002",
+    "task": "widowx_carrot_on_plate",
+    "success": 0,
+    "video": "videos/F2_2_formal_0002.mp4",
+    "sha256": "c991c352ade599d9451876630e220577eeb3ba8b9779741774cfe3dc0668dc6a",
+    "steps": 60,
+    "final_info": {
+      "elapsed_steps": 60,
+      "moved_correct_obj": false,
+      "moved_wrong_obj": false,
+      "is_src_obj_grasped": true,
+      "consecutive_grasp": false,
+      "src_on_target": false,
+      "episode_stats": {
+        "moved_correct_obj": false,
+        "moved_wrong_obj": false,
+        "is_src_obj_grasped": true,
+        "consecutive_grasp": false,
+        "src_on_target": false,
+        "source_intention": true
+      },
+      "success": false
+    }
+  },
+  {
+    "model": "F3",
+    "state_id": "2_formal_0002",
+    "task": "widowx_carrot_on_plate",
+    "success": 1,
+    "video": "videos/F3_2_formal_0002.mp4",
+    "sha256": "e21565d45387bda3c8dbfc0bcd0c3901c2104f0a9468ee21bdd63c5e0b3a9afd",
+    "steps": 60,
+    "final_info": {
+      "elapsed_steps": 60,
+      "moved_correct_obj": true,
+      "moved_wrong_obj": false,
+      "is_src_obj_grasped": false,
+      "consecutive_grasp": false,
+      "src_on_target": true,
+      "episode_stats": {
+        "moved_correct_obj": true,
+        "moved_wrong_obj": false,
+        "is_src_obj_grasped": true,
+        "consecutive_grasp": true,
+        "src_on_target": true,
+        "source_intention": true
+      },
+      "success": true
+    }
+  },
+  {
+    "model": "P3",
+    "state_id": "3_formal_0001",
+    "task": "widowx_stack_cube",
+    "success": 0,
+    "video": "videos/P3_3_formal_0001.mp4",
+    "sha256": "b068d2fc265a55c0b23ab0f56f7d9f0711b1dc7a78c05020e6f0b45134fcab32",
+    "steps": 60,
+    "final_info": {
+      "elapsed_steps": 60,
+      "moved_correct_obj": true,
+      "moved_wrong_obj": false,
+      "is_src_obj_grasped": true,
+      "consecutive_grasp": true,
+      "src_on_target": false,
+      "episode_stats": {
+        "moved_correct_obj": true,
+        "moved_wrong_obj": false,
+        "is_src_obj_grasped": true,
+        "consecutive_grasp": true,
+        "src_on_target": false,
+        "source_intention": true
+      },
+      "success": false
+    }
+  }
+]

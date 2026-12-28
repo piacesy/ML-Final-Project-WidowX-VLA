@@ -1,0 +1,32 @@
+% Chinese course report, based on the official CVPR 2027 LaTeX Author Kit v1.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage{cvpr}
+\input{preamble}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[unicode,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\def\confName{CVPR}
+\def\confYear{2027}
+\input{access}
+\hypersetup{
+  pdftitle={仿真示范如何补足真实数据？WidowX 四任务中 π₀ 与 OpenVLA 的配对实验},
+  pdfauthor={ML Course Project},
+  pdfsubject={机器学习课程期末项目，A 类实验研究},
+  pdfkeywords={WidowX, BridgeData V2, SimplerEnv, OpenVLA, 仿真示范, 失败轨迹}
+}
+\title{仿真示范如何补足真实数据？\\
+WidowX 四任务中 $\pi_0$ 与 OpenVLA 的配对实验}
+\author{机器学习课程期末项目\\A 类（实验研究型）}
+
+\begin{document}
+\maketitle
+\input{sec/01_introduction}
+\input{sec/02_methods}
+\input{sec/03_experiments}
+\input{sec/04_failure}
+\input{sec/05_discussion}
+{\small
+\bibliographystyle{course_fullname}
+\bibliography{main}
+}
+\end{document}

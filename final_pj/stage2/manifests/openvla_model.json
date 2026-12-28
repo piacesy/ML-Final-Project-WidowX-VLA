@@ -1,0 +1,78 @@
+{
+  "repo_id": "openvla/openvla-7b",
+  "revision": "47a0ec7fc4ec123775a391911046cf33cf9ed83f",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size": 1519
+    },
+    {
+      "path": "README.md",
+      "size": 5038
+    },
+    {
+      "path": "added_tokens.json",
+      "size": 21
+    },
+    {
+      "path": "config.json",
+      "size": 60712
+    },
+    {
+      "path": "configuration_prismatic.py",
+      "size": 5865
+    },
+    {
+      "path": "generation_config.json",
+      "size": 136
+    },
+    {
+      "path": "model-00001-of-00003.safetensors",
+      "size": 6948961960
+    },
+    {
+      "path": "model-00002-of-00003.safetensors",
+      "size": 6971232040
+    },
+    {
+      "path": "model-00003-of-00003.safetensors",
+      "size": 1162406824
+    },
+    {
+      "path": "model.safetensors.index.json",
+      "size": 94764
+    },
+    {
+      "path": "modeling_prismatic.py",
+      "size": 26062
+    },
+    {
+      "path": "preprocessor_config.json",
+      "size": 1650
+    },
+    {
+      "path": "processing_prismatic.py",
+      "size": 12718
+    },
+    {
+      "path": "processor_config.json",
+      "size": 130
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size": 552
+    },
+    {
+      "path": "tokenizer.json",
+      "size": 1842976
+    },
+    {
+      "path": "tokenizer.model",
+      "size": 499723
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size": 1192
+    }
+  ]
+}

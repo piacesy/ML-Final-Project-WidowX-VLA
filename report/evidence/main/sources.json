@@ -1,0 +1,11 @@
+{
+  "intact": "66ae3ed4719c68cb2f3f22868015a7a171b04e1f",
+  "lerobot": "35f6e02315dcb3fa25f3a740478265c6c793a95e",
+  "simpler": "fea52fbb9e0da8a2e4e7e5a155b8e5b7f9dd5b87",
+  "maniskill": "eeb04c788feafdf08f4565bcda34370e5a555325",
+  "official_checkpoint_revision": "8f50aacbe079a026391616cf22453de528f2a873",
+  "official_checkpoint_repo": "lerobot/pi0_old",
+  "bridge_statistics_sha256": "f2fac4a4f6aa64da5ec4aae7e64e1429e3da4d128f01c45bb22699fd3528eaad",
+  "openvla_checkpoint_repo": "openvla/openvla-7b",
+  "openvla_checkpoint_revision": "47a0ec7fc4ec123775a391911046cf33cf9ed83f"
+}

@@ -1,0 +1,37 @@
+{
+  "groups": {
+    "F1": {
+      "slots": [
+        0,
+        18
+      ],
+      "supervised": 1504726,
+      "masked": 44586
+    },
+    "F2": {
+      "slots": [
+        0,
+        112
+      ],
+      "supervised": 124318,
+      "masked": 3682
+    },
+    "F3": {
+      "slots": [
+        0,
+        112,
+        650,
+        330
+      ],
+      "supervised": 125012,
+      "masked": 2988
+    }
+  },
+  "shared_real_slots": 102450,
+  "masked_gradient_zero": true,
+  "paired_augmentation": true,
+  "simulation_cases": {
+    "first_command": 650,
+    "release": 330
+  }
+}

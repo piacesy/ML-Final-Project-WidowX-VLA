@@ -1,0 +1,506 @@
+diff --git a/src/agent/configuration_pipeline.py b/src/agent/configuration_pipeline.py
+index 292692c..ad8a77a 100644
+--- a/src/agent/configuration_pipeline.py
++++ b/src/agent/configuration_pipeline.py
+@@ -9,6 +9,11 @@ from lerobot.configs.policies import PreTrainedConfig
+
+ @dataclass
+ class TrainDataConfig:
++    dataset_statistics_path: Optional[str] = None
++    dataset_statistics_paths: dict[str, str] = field(default_factory=dict)
++    balance_weights: bool = True
++    ignore_dataset_errors: bool = True
++    correct_action_mask: bool = False
+     dataset_mix: str = "bridge"
+     split: str = "train"
+     data_path: Path = Path(os.environ["VLA_DATA_DIR"]) / "resize_224"
+@@ -24,6 +29,11 @@ class TrainDataConfig:
+
+ @dataclass
+ class ValDataConfig:
++    dataset_statistics_path: Optional[str] = None
++    dataset_statistics_paths: Optional[dict[str, str]] = None
++    balance_weights: Optional[bool] = None
++    ignore_dataset_errors: Optional[bool] = None
++    correct_action_mask: Optional[bool] = None
+     dataset_mix: Optional[str] = None
+     split: str = "val"
+     data_path: Optional[Path] = None
+@@ -154,6 +164,9 @@ class TrainPipelineConfig:
+     name: str | None = None # name of the experiment. If none, then will be auto generated based on time and other parameters
+
+     seed: int = 42
++    rank_seed_stride: int = 0 # stage two: distinct data/noise streams per DDP rank
++    fail_on_nonfinite: bool = False
++    use_model_scheduler_config: bool = False
+     debug: bool = False # whether to run in debug mode. Affect log level and other things
+
+     # multi-gpu
+@@ -184,6 +197,7 @@ class TrainPipelineConfig:
+     # these two will be user-supplied, or set in __post_init__ based on the config
+     n_updates: int | None = None # the number of gradient steps to take
+     save_model_freq: int | None = None # in gradient steps, how often to save the model
++    recovery_save_freq: int = 0 # additional rolling recovery checkpoints; 0 disables
+
+     # logging
+     log_freq: int = 4 # log every log_freq gradient steps
+@@ -203,6 +217,9 @@ class TrainPipelineConfig:
+     model_cfg: PreTrainedConfig = field(default_factory=lambda: PreTrainedConfig.from_pretrained("test"))
+     freeze_lm_head: bool = True # traditional pi0 does not need lm head.
+     freeze_vlm: bool = False # freeze VLM
++    projection_only: bool = True # preserve the earlier course experiment; disable for paper reproduction
++    strict_checkpoint_load: bool = False
++    pi0_native_mixed_precision: bool = False # inference: BF16 backbone with FP32 projections
+     load_from_checkpoint: str | None = None # the path to the FOLDER that contains the checkpoint
+     # TODO: This name is a bit weird. Maybe load_weight_only?
+     resume_run: bool = True # if True, load optimizer and wandb to resume the previous run, if False, only load the chkpt weight and make it a new run
+diff --git a/src/agent/dataset.py b/src/agent/dataset.py
+index b4aee90..f934305 100755
+--- a/src/agent/dataset.py
++++ b/src/agent/dataset.py
+@@ -17,6 +17,13 @@ class TorchRLDSInterleavedDataset:
+             load_proprio=config.load_proprio,
+             load_camera_views=("primary",),
+         )
++        if config.dataset_statistics_path is not None:
++            if len(dataset_kwargs_list) != 1:
++                raise ValueError("A single statistics file requires a single dataset")
++            dataset_kwargs_list[0]["dataset_statistics"] = config.dataset_statistics_path
++        if config.dataset_statistics_paths:
++            for item in dataset_kwargs_list:
++                item["dataset_statistics"] = config.dataset_statistics_paths[item["name"]]
+         # # ! debug perpose, fix the data loading to make it determinisitic, see: https://github.com/kvablack/dlimp/pull/4
+         # for dataset_kwarg in dataset_kwargs_list:
+         #   dataset_kwargs["deterministic"] = config.deterministic_dataset
+@@ -38,6 +45,10 @@ class TorchRLDSInterleavedDataset:
+                 paraphrases_filename="paraphrases_oxe.pkl",
+                 rephrase_prob=0.5,
+             )
++        if config.correct_action_mask:
++            from src.data.traj_transforms import correct_chunk_padding
++            from src.utils.spec import ModuleSpec
++            traj_transform_kwargs["post_chunk_transforms"] = [ModuleSpec.create(correct_chunk_padding)]
+         dataset = make_interleaved_dataset(
+             dataset_kwargs_list,
+             sample_weights,
+@@ -46,7 +57,8 @@ class TorchRLDSInterleavedDataset:
+             shuffle=shuffle,
+             shuffle_buffer_size=config.shuffle_buffer_size,
+             batch_size=None,  # batching will be handles in PyTorch Dataloader object
+-            balance_weights=True,
++            balance_weights=config.balance_weights,
++            ignore_errors=config.ignore_dataset_errors,
+             traj_transform_kwargs=traj_transform_kwargs,
+             frame_transform_kwargs=dict(
+                 image_augment_kwargs={
+diff --git a/src/agent/trainer.py b/src/agent/trainer.py
+index 980e99f..1934136 100644
+--- a/src/agent/trainer.py
++++ b/src/agent/trainer.py
+@@ -1,7 +1,10 @@
+ import os
++import json
++import random
++import shutil
+ import sys
+ import time
+-from collections import deque
++from collections import deque, Counter
+ from contextlib import nullcontext
+ from copy import deepcopy
+ from dataclasses import asdict
+@@ -44,6 +47,7 @@ class BaseTrainer:
+                  train_cfg: TrainPipelineConfig,
+                  model_class: PreTrainedPolicy):
+         self.train_cfg = train_cfg
++        self.source_sample_counts = Counter()
+         self.model_cfg = train_cfg.model_cfg
+         self.model_class = model_class
+
+@@ -122,6 +126,19 @@ class BaseTrainer:
+                 for param in self.model.model.paligemma_with_expert.paligemma.language_model.model.parameters():
+                     param.requires_grad = False
+
++            # Course route: train only the state/action projection and time MLP.
++            # Freeze every other parameter explicitly so the optimizer cannot
++            # silently update the action expert or vision-language backbone.
++            if train_cfg.projection_only:
++                trainable_suffixes = (
++                    "state_proj", "action_in_proj", "action_out_proj",
++                    "action_time_mlp_in", "action_time_mlp_out",
++                )
++                for name, param in self.model.named_parameters():
++                    dotted_name = "." + name + "."
++                    param.requires_grad = any(("." + suffix + ".") in dotted_name for suffix in trainable_suffixes)
++            self.log.info(f"Projection-only training: {train_cfg.projection_only}")
++
+         if self.multi_gpu and self.multi_gpu_mechanism == "fsdp":
+             from torch.distributed.fsdp import MixedPrecision
+             fsdp_mp_config = MixedPrecision(
+@@ -166,6 +183,11 @@ class BaseTrainer:
+
+         log_allocated_gpu_memory(log=self.log, stage="loading model", device=self.gpu_id)
+
++        if train_cfg.rank_seed_stride:
++            rank_seed = train_cfg.seed + int(os.environ.get("RANK", "0")) * train_cfg.rank_seed_stride
++            set_seed_everywhere(rank_seed)
++            self.log.info(f"Rank-specific data/noise seed: {rank_seed}")
++
+         self.action_horizon = self.model_cfg.chunk_size
+
+         # Determine gradient accumulation and batch sizes
+@@ -202,7 +224,7 @@ class BaseTrainer:
+
+         # Optimizer and scheduler
+         self.optimizer = bnb.optim.AdamW8bit(
+-            self.model.parameters(),
++            [p for p in self.model.parameters() if p.requires_grad],
+             lr=self.model_cfg.optimizer_lr,
+             betas=self.model_cfg.optimizer_betas,
+             eps=self.model_cfg.optimizer_eps,
+@@ -219,10 +241,10 @@ class BaseTrainer:
+
+         self.lr_scheduler = CosineAnnealingWarmupRestarts(
+             self.optimizer,
+-            first_cycle_steps=10000000,
++            first_cycle_steps=(self.model_cfg.scheduler_decay_steps if train_cfg.use_model_scheduler_config else 10000000),
+             cycle_mult=1.0,
+             max_lr=self.model_cfg.optimizer_lr,
+-            min_lr=1e-8,
++            min_lr=(self.model_cfg.scheduler_decay_lr if train_cfg.use_model_scheduler_config else 1e-8),
+             warmup_steps=self.model_cfg.scheduler_warmup_steps,
+             gamma=1.0,
+         )
+@@ -284,31 +306,42 @@ class BaseTrainer:
+             )
+
+     def train(self):
++        if self.cnt_update >= self.n_updates:
++            return
+         self.model.train()
+         while True:
+             for batch in self.train_dataloader:
++                self.source_sample_counts.update(
++                    value.decode() if isinstance(value, bytes) else str(value)
++                    for value in batch.get("dataset_name", [])
++                )
+
+                 inputs = self.preprocess_batch(batch=batch)
+
+                 # Gradient accumulation check
+                 # only sync gradients when finish gradient accumulation
+-                grad_accumulating = (self.cnt_batch + 1) % self.grad_accumulation_steps != 0 and self.multi_gpu
+-                sync_context = self.model.no_sync() if grad_accumulating else nullcontext()
++                grad_accumulating = (self.cnt_batch + 1) % self.grad_accumulation_steps != 0
++                sync_context = self.model.no_sync() if (grad_accumulating and self.multi_gpu) else nullcontext()
+
+-                with sync_context, torch.autocast(device_type="cuda", dtype=self.dtype, enabled=self.use_amp):
+-                    loss_train, train_dict = self.model(batch=inputs)
++                with sync_context:
++                    with torch.autocast(device_type="cuda", dtype=self.dtype, enabled=self.use_amp):
++                        loss_train, train_dict = self.model(batch=inputs)
++                        if self.train_cfg.fail_on_nonfinite and not torch.isfinite(loss_train).all():
++                            raise FloatingPointError("Nonfinite training loss")
+
+-                    self._extract_train_log(train_dict)
++                        self._extract_train_log(train_dict)
+
+-                    if self.debug:
+-                        log_allocated_gpu_memory(log=self.log, stage=f"forward batch {self.cnt_batch}")
++                        if self.debug:
++                            log_allocated_gpu_memory(log=self.log, stage=f"forward batch {self.cnt_batch}")
+
+-                normalized_loss = loss_train / self.grad_accumulation_steps
+-                normalized_loss.backward()  # accumulate gradients
++                    normalized_loss = loss_train / self.grad_accumulation_steps
++                    normalized_loss.backward()  # no_sync must cover forward and backward
+
+                 if not grad_accumulating:
+                     # gradients synced, so step the optimizer
+                     grad_norm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), max_norm=self.train_cfg.max_grad_norm)
++                    if self.train_cfg.fail_on_nonfinite and not torch.isfinite(grad_norm).all():
++                        raise FloatingPointError("Nonfinite gradient norm")
+                     self._extract_train_log_add("grad norm", grad_norm)
+                     self.optimizer.step()
+                     self.lr_scheduler.step()
+@@ -320,7 +353,9 @@ class BaseTrainer:
+                     self.cnt_update += 1
+
+                     # save model and auxiliary data at the end of a update
+-                    if self.cnt_update % self.save_model_freq == 0 or self.cnt_update == self.n_updates:
++                    if (self.cnt_update % self.save_model_freq == 0 or self.cnt_update == self.n_updates
++                        or (self.train_cfg.recovery_save_freq > 0
++                            and self.cnt_update % self.train_cfg.recovery_save_freq == 0)):
+                         self._save_training() # takes care of main rank in the function
+
+                 # Loss process for logging
+@@ -421,6 +456,8 @@ class BaseTrainer:
+             "task": texts,
+             "action": actions.to(self.dtype).to(self.device),
+         }
++        if self.train_cfg.data.train.correct_action_mask:
++            inputs["action_is_pad"] = action_is_pad.squeeze(1).to(self.device)
+
+         return inputs
+
+@@ -558,6 +595,15 @@ class BaseTrainer:
+
+     ############################### Model saving and loading functions ###############################
+     def _dir_setup(self):
++        if self.train_cfg.resume_run:
++            checkpoint = Path(self.train_cfg.load_from_checkpoint).resolve()
++            self.checkpoint_dir = checkpoint.parent
++            if self.checkpoint_dir.name == "recovery":
++                self.checkpoint_dir = self.checkpoint_dir.parent
++            if self.checkpoint_dir.name != "checkpoint":
++                raise ValueError("Resume checkpoint must be inside a training run's checkpoint directory")
++            self.log_dir = self.checkpoint_dir.parent
++            return
+         self.log_dir: Path = (
+             Path(
+             os.environ["VLA_LOG_DIR"])
+@@ -603,8 +649,22 @@ class BaseTrainer:
+             # self._save_fsdp_optim()
+         else:
+             # normal, non-fsdp, saving
++            rng = {"python": random.getstate(), "numpy": np.random.get_state(),
++                   "torch": torch.get_rng_state(), "cuda": torch.cuda.get_rng_state(self.device),
++                   "source_sample_counts": dict(self.source_sample_counts)}
++            rng_states = [None] * self.world_size
++            if self.multi_gpu:
++                dist.all_gather_object(rng_states, rng)
++            else:
++                rng_states[0] = rng
+             if self.main_rank:
+-                model_save_path = self.checkpoint_dir / f"step_{self.cnt_update}"
++                regular = self.cnt_update % self.save_model_freq == 0 or self.cnt_update == self.n_updates
++                save_root = self.checkpoint_dir if regular else self.checkpoint_dir / "recovery"
++                save_root.mkdir(parents=True, exist_ok=True)
++                final_path = save_root / f"step_{self.cnt_update}"
++                model_save_path = save_root / f"step_{self.cnt_update}.incomplete"
++                if model_save_path.exists():
++                    shutil.rmtree(model_save_path)
+                 data_save_path = model_save_path / "auxiliary_data.pt"
+
+                 # In HF, model_save_path is a path to a folder, which contains a .safetensors file
+@@ -614,15 +674,38 @@ class BaseTrainer:
+                     self.model.save_pretrained(model_save_path)
+
+                 data = {
++                    "format_version": 2,
+                     "cnt_update": self.cnt_update,
+-                    "cnt_batch": self.cnt_batch,
++                    "cnt_batch": self.cnt_batch + 1, # next microbatch, saved before loop increments
++                    "world_size": self.world_size,
++                    "grad_accumulation_steps": self.grad_accumulation_steps,
++                    "per_device_batch_size": self.train_cfg.per_device_batch_size,
++                    "rng_states": rng_states,
+                     "optimizer": self.optimizer.state_dict(),
+                     "lr_scheduler": self.lr_scheduler.state_dict(),
+-                    "wandb_id": wandb.run.id,
++                    "wandb_id": wandb.run.id if wandb.run is not None else None,
+                 }
+                 torch.save(data, data_save_path)
++                marker = {"format_version": 2, "update": self.cnt_update,
++                          "files": {p.name: p.stat().st_size for p in model_save_path.iterdir() if p.is_file()}}
++                (model_save_path / "COMPLETE.json").write_text(json.dumps(marker, indent=2))
++                for p in model_save_path.iterdir():
++                    if p.is_file():
++                        with p.open("rb") as f:
++                            os.fsync(f.fileno())
++                model_save_path.rename(final_path)
++                model_save_path = final_path
+                 checkpoint_size_in_gb = os.path.getsize(model_save_path / "model.safetensors") / (1024**3)
+                 self.log.info(f"Saved model to {model_save_path}, size: {checkpoint_size_in_gb:.3f} GB")
++                recovery_root = self.checkpoint_dir / "recovery"
++                if recovery_root.exists():
++                    saved = sorted((p for p in recovery_root.glob("step_*") if (p / "COMPLETE.json").is_file()
++                                    and not p.name.endswith(".incomplete")),
++                                   key=lambda p: int(p.name.split("_")[1]))
++                    for old in saved[:-2]:
++                        shutil.rmtree(old)
++            if self.multi_gpu:
++                dist.barrier()
+
+     # for FSDP
+     def _save_fsdp_model(self,):
+@@ -689,10 +772,26 @@ class BaseTrainer:
+         Resume training from a checkpoint.
+         It will only load the model. Nothing else
+         '''
++        pruned_pi0 = False
++        weights = Path(checkpoint_dir) / "model.safetensors"
++        if self.model_class.name == "pi0" and self.train_cfg.freeze_lm_head and weights.is_file():
++            from safetensors import safe_open
++            with safe_open(str(weights), framework="pt", device="cpu") as checkpoint:
++                pruned_pi0 = not any(".lm_head." in key for key in checkpoint.keys())
++        if self.model_class.name == "pi0" and (self.train_cfg.resume_run or pruned_pi0):
++            # Training checkpoints intentionally omit unused language heads.
++            # This also applies when starting a NEW optimizer from a fine-tuned
++            # checkpoint. Keep all used weights strict; do not resume counters.
++            model = model_class(config=self.model_cfg)
++            model.model.paligemma_with_expert.gemma_expert.lm_head = None
++            if self.train_cfg.freeze_lm_head:
++                model.model.paligemma_with_expert.paligemma.language_model.lm_head = None
++            return model_class._load_as_safetensor(
++                model, str(Path(checkpoint_dir) / "model.safetensors"), "cpu", strict=True)
+         model = model_class.from_pretrained(
+             pretrained_name_or_path=checkpoint_dir,
+             config=self.model_cfg,
+-            strict=False,
++            strict=self.train_cfg.strict_checkpoint_load,
+         )
+         return model
+
+@@ -706,19 +805,34 @@ class BaseTrainer:
+         '''
+         try:
+             from src.utils.optim import optimizer_to
+-            data = torch.load(f"{checkpoint_dir}/auxiliary_data.pt", map_location="cpu")
++            # Only our own trusted training checkpoints are accepted here.
++            data = torch.load(f"{checkpoint_dir}/auxiliary_data.pt", map_location="cpu", weights_only=False)
+             self.cnt_update = data["cnt_update"]
+-            self.cnt_batch = data["cnt_batch"]
++            self.cnt_batch = data["cnt_batch"] + (1 if data.get("format_version", 1) < 2 else 0)
++            if self.cnt_batch != self.cnt_update * self.grad_accumulation_steps:
++                raise ValueError("Checkpoint batch count does not match the current gradient accumulation")
++            if data.get("format_version", 1) >= 2:
++                if (data["world_size"] != self.world_size or
++                    data["per_device_batch_size"] != self.train_cfg.per_device_batch_size or
++                    data["grad_accumulation_steps"] != self.grad_accumulation_steps):
++                    raise ValueError("Resume requires the same GPU count and batch settings")
+             self.optimizer.load_state_dict(data["optimizer"])
+             optimizer_to(self.optimizer, self.device)
+             self.lr_scheduler.load_state_dict(data["lr_scheduler"])
++            if "rng_states" in data:
++                rng = data["rng_states"][self.global_rank if self.multi_gpu else 0]
++                self.source_sample_counts = Counter(rng.get("source_sample_counts", {}))
++                random.setstate(rng["python"])
++                np.random.set_state(rng["numpy"])
++                torch.set_rng_state(rng["torch"])
++                torch.cuda.set_rng_state(rng["cuda"], self.device)
+             if resume_wandb: # if not needed
+                 self.wandb_runid = data.get("wandb_id", None) # not all run has wandb_id saved
+             self.log.info(f"Resuming training from {checkpoint_dir}")
++            self.log.info(f"Restored update {self.cnt_update}, next batch {self.cnt_batch}, "
++                          f"LR {self.optimizer.param_groups[0]['lr']:.10g}; RLDS iterator restarts")
+         except (FileNotFoundError, RuntimeError, KeyError, TypeError) as e:
+-            self.log.info(f"Failed to load optimizer and auxiliary data from {checkpoint_dir}: {e}")
+-            self.log.info("Use optimizer and auxiliary data as if it is a new training")
+-            return
++            raise RuntimeError(f"Cannot resume full training state from {checkpoint_dir}") from e
+
+ class PI0Trainer(BaseTrainer):
+     def __init__(self,
+diff --git a/src/data/oxe/preprocess/multithreaded_adhoc_tfds_builder.py b/src/data/oxe/preprocess/multithreaded_adhoc_tfds_builder.py
+index 9e0619f..7680d9d 100755
+--- a/src/data/oxe/preprocess/multithreaded_adhoc_tfds_builder.py
++++ b/src/data/oxe/preprocess/multithreaded_adhoc_tfds_builder.py
+@@ -202,10 +202,12 @@ class ParallelSplitBuilder(split_builder_lib.SplitBuilder):
+             self._max_episodes_in_memory,
+         )  # generate N episode lists
+         print(f"Generating with {self._n_workers} workers!")
+-        pool = Pool(processes=self._n_workers)
++        # TensorFlow retains per-dataset graph/allocator state across chunks.
++        # Recycle workers to keep long Bridge conversions within container RAM.
++        pool = Pool(processes=self._n_workers, maxtasksperchild=8)
+         for i, episodes in enumerate(episode_lists):
+             print(f"Processing chunk {i + 1} of {len(episode_lists)}.")
+-            results = pool.map(
++            pending = pool.map_async(
+                 partial(
+                     parse_examples_from_generator,
+                     fcn=self._generator_fcn,
+@@ -217,6 +219,13 @@ class ParallelSplitBuilder(split_builder_lib.SplitBuilder):
+                 ),
+                 episodes,
+             )
++            try:
++                # A killed worker can leave Pool.map waiting forever. Fail visibly.
++                results = pending.get(timeout=600)
++            except BaseException:
++                pool.terminate()
++                pool.join()
++                raise
+             # write results to shuffler --> this will automatically offload to disk if necessary
+             print("Writing conversion results...")
+             for result in itertools.chain(*results):
+@@ -224,6 +233,7 @@ class ParallelSplitBuilder(split_builder_lib.SplitBuilder):
+                 writer._shuffler.add(key, serialized_example)
+                 writer._num_examples += 1
+         pool.close()
++        pool.join()
+
+         print("Finishing split conversion...")
+         shard_lengths, total_size = writer.finalize()
+diff --git a/src/data/rlds_dataset.py b/src/data/rlds_dataset.py
+index 0d835d6..cb169b8 100755
+--- a/src/data/rlds_dataset.py
++++ b/src/data/rlds_dataset.py
+@@ -501,6 +501,7 @@ def make_interleaved_dataset(
+     split: Optional[str] = None,
+     batch_size: Optional[int] = None,
+     balance_weights: bool = True,
++    ignore_errors: bool = True,
+     traj_transform_threads: Optional[int] = None,
+     traj_read_threads: Optional[int] = None,
+ ) -> dl.DLataset:
+@@ -572,7 +573,7 @@ def make_interleaved_dataset(
+     ):
+         dataset_statistics = all_dataset_statistics[dataset_kwargs["name"]]
+         dataset, _, dataset_len = make_dataset_from_rlds(
+-            **dataset_kwargs,
++            **{k: v for k, v in dataset_kwargs.items() if k != "dataset_statistics"},
+             train=train,
+             split=split,
+             shuffle=shuffle,
+@@ -605,7 +606,8 @@ def make_interleaved_dataset(
+     # this seems to reduce memory usage without affecting speed
+     dataset = dataset.with_ram_budget(gb=1)
+
+-    dataset = dataset.ignore_errors(log_warning=True)
++    if ignore_errors:
++        dataset = dataset.ignore_errors(log_warning=True)
+
+     # save for later
+     dataset.dataset_statistics = all_dataset_statistics
+diff --git a/src/data/traj_transforms.py b/src/data/traj_transforms.py
+index 8572e89..284ec8d 100755
+--- a/src/data/traj_transforms.py
++++ b/src/data/traj_transforms.py
+@@ -10,6 +10,18 @@ from typing import Optional
+ import tensorflow as tf
+
+
++def correct_chunk_padding(traj: dict) -> dict:
++    """Mask actions beyond the episode using actual (possibly subsampled) times.
++
++    Opt-in stage-two correction; historical runs retain their original behavior.
++    """
++    horizon = tf.shape(traj["action"])[-2]
++    indices = traj["observation"]["timestep"][:, :, None] + tf.range(horizon)[None, None, :]
++    valid = indices < traj["traj_len"][:, None, None]
++    traj["action_pad_mask"] = tf.logical_and(traj["action_pad_mask"], valid[:, :, :, None])
++    return traj
++
++
+ def chunk_act_obs(
+     traj: dict,
+     window_size: int = 1,
+diff --git a/src/experiments/policies/policy_wrapper.py b/src/experiments/policies/policy_wrapper.py
+index d0d225c..6892abb 100644
+--- a/src/experiments/policies/policy_wrapper.py
++++ b/src/experiments/policies/policy_wrapper.py
+@@ -92,6 +92,12 @@ class BasePolicyWrapper:
+                                       freeze_lm_head=self.pipeline_cfg.freeze_lm_head,
+                                      )
+         model = model.to(self.dtype)
++        if self.pipeline_cfg.pi0_native_mixed_precision:
++            if self.model_cfg.type != "pi0" or self.dtype != torch.float32:
++                raise ValueError("Native pi0 mixed precision requires pi0 and use_bf16: false")
++            # The pi0 forward explicitly casts transformer inputs to BF16.
++            # A blanket FP32 cast above would make their linear layers fail.
++            model.model.paligemma_with_expert.to_bfloat16_like_physical_intelligence()
+         model = model.to(self.device)
+
+         # Apply torch compile if requested

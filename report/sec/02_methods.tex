@@ -1,0 +1,99 @@
+\begin{figure*}[t]
+\centering
+\input{sec/protocol}
+\caption{\textbf{十组主实验权重的训练关系。} 同一框内先列 $\pi_0$、后列 OpenVLA。实线表示权重继承，虚线表示仿真示范流向。P1 为两种混合策略提供示范。P4、F4 直接从各自公开权重开始，在同序真实数据上短训，独立于另外两条续训分支。}
+\label{fig:protocol}
+\end{figure*}
+
+O0 为 \href{https://huggingface.co/openvla/openvla-7b/tree/47a0ec7fc4ec123775a391911046cf33cf9ed83f}{\texttt{openvla/openvla-7b}}（\texttt{47a0ec7f}）。其 Open X-Embodiment 训练配方包含原版 Bridge 数据，发布模型提供相应的 \texttt{bridge\_orig} 动作统计量~\cite{kim2024openvla,openvlacheckpoint}。因此，两条实验线检验的是已有策略对数据与任务分布的再适配。真实数据与预训练语料可能重叠。
+
+\emphhead{连续动作与离散动作} $\pi_0$ 在 PaliGemma 视觉语言主干上连接动作专家~\cite{black2024pi}。本项目将相机图像、指令和七维本体状态作为条件 $c$，一次预测四步动作块 $A$。训练时采样噪声 $\epsilon$ 和时间 $t$，令 $A_t=(1-t)A+t\epsilon$，最小化
+\begin{equation}
+  \mathcal{L}_{\rm flow} =
+  \mathbb{E}\bigl[\|v_\theta(A_t,t,c)-(\epsilon-A)\|^2_{\!M}\bigr].
+  \label{eq:flow}
+\end{equation}
+其中 $M$ 表示各起点可用的动作监督位置，末端缺少的未来步不贡献续训损失。推理时从噪声向动作方向积分。我们复用 \href{https://github.com/ai4ce/INT-ACT}{INT-ACT} 的 Bridge 训练与动作适配代码~\cite{fang2025intact}，另行实现配对采集、样本混合和评测。
+
+OpenVLA 将 DINOv2 和 SigLIP 两路视觉特征融合后投影至 Llama 2~\cite{kim2024openvla}，以图像和指令为条件，把七个动作分量离散成七个动作词元。全参数微调最小化动作词元与结束符的自回归交叉熵，推理时贪心解码一步。两种模型的监督长度和输入信息不同，比较时分别报告输入预算、有效动作数和实际完成率。
+
+\section{数据与实验方法}
+\label{sec:methods}
+\subsection{真实示范与动作标签}
+我们使用 \href{https://rail-berkeley.github.io/bridgedata/}{BridgeData V2} 的 TFDS \texttt{bridge\_dataset} 1.0.0 版本，按 CC BY 4.0 许可使用，保留发布方以整条轨迹划分的训练集和验证集。原始训练集有 53,192 条轨迹、1,999,410 帧，验证集有 6,872 条、256,181 帧。去掉没有下一状态的末帧和空指令后，两集合分别剩 38,660 条、1,344,374 个有效起点，以及 5,147 条、178,229 个有效起点。一个起点指一条轨迹中的一个观测时刻，训练可以重复抽取同一起点。
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{.33\linewidth}
+  \includegraphics[width=\linewidth]{figures/bridge.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.63\linewidth}
+\small
+\textbf{原始指令}\par
+\emph{move red pepper to above green towel}\par
+\smallskip
+\textbf{第一个动作标签}\par
+平移（mm）\quad $(-0.231,-0.026,-0.494)$\par
+旋转（mrad）\quad $(-0.287,2.928,1.678)$\par
+夹爪 \quad $1$（打开）
+\end{minipage}
+\caption{\textbf{Bridge 训练样例。} 原轨迹共 36 帧，差分得到 35 个动作起点。图中平移与转角为便于阅读放大了单位，训练时分别使用米和弧度。图像及指令来自 BridgeData V2~\cite{walke2023bridge}。}
+\label{fig:sample}
+\end{figure}
+
+七维动作的前三维是平移，随后三维为滚转、俯仰和偏航增量，均由相邻末端状态作差得到。第七维表示夹爪闭合（0）或打开（1）。对第 $j$ 个连续分量，使用固定 Bridge 统计量的第 1 和第 99 百分位 $l_j,u_j$ 进行缩放，
+\begin{equation}
+  \tilde a_j=\mathrm{clip}\!\left(2\frac{a_j-l_j}{u_j-l_j+\varepsilon}-1,-1,1\right).
+  \label{eq:norm}
+\end{equation}
+O0 解码用发布方的 \texttt{bridge\_orig} 统计，微调后的 OpenVLA 使用与训练对应的 Bridge 统计，$\pi_0$ 各阶段共用同一份归一化参数。
+
+为保留跨模型共享的输入顺序，OpenVLA 读取真实轨迹的原始首帧，但将该行的动作和结束符损失置零，保留原批次损失分母。判断依据是原轨迹帧号 $t=0$，与抽样窗口内的位置或动作大小无关。图~\ref{fig:sample} 中首帧动作很小，仍有非零分量。仿真示范的首步有实际下发的控制命令，保留监督。
+
+\subsection{同本体仿真示范的采集}
+我们冻结在 Bridge 上更新 1,513 步的 $\pi_0$ 权重 P1，使用 SimplerEnv 的 WidowX Visual Matching 环境~\cite{li2024simpler} 采集示范。采集时每次规划四步，依次执行后再观测。对每项任务，在训练分区收满 80 条成功轨迹、验证分区收满 20 条后停止。表~\ref{tab:teacher} 中的成功比例反映采集成本，采集和配对测试的场景及反馈频率均有差异。
+
+\begin{table}[t]
+\centering\tighttable
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+任务 & 尝试 & 成功率 & 未抓住 & 短暂抓住 & 抓稳后失败\\
+\midrule
+T1 勺子 & 246 & 40.7\% & 103 & 22 & 21\\
+T2 茄子 & 126 & 79.4\% & 6 & 7 & 13\\
+T3 萝卜 & 430 & 23.3\% & 212 & 36 & 82\\
+T4 方块 & 530 & 18.9\% & 111 & 18 & 301\\
+\midrule
+合计 & 1,332 & 30.0\% & 432 & 83 & 417\\
+\bottomrule
+\end{tabular*}
+\caption{\textbf{教师 P1 的 1,332 次采集。} 每项各有 100 条成功示范。后三列将 932 条失败轨迹按经历过的最高抓取阶段互斥划分。连续抓持目标至少 5 个控制步记为抓稳。}
+\label{tab:teacher}
+\end{table}
+
+每个仿真样本将执行前观测与实际下发的命令配对，保留放置、松爪和撤离动作。训练集与验证集中的成功示范分别提供 24,000 和 6,000 个控制动作。主实验只用 320 条训练成功示范。另存的 932 条失败轨迹中，638 条位于训练分区，294 条位于验证分区，供第~\ref{sec:failure} 节分别研究失败示范与场景构成。
+
+
+\subsection{训练预算与权重选择}
+图~\ref{fig:protocol} 展示权重之间的关系。P1、F1 由公开权重微调而来。两组都使用 Bridge 训练划分，每条轨迹一次至多取 100 个起点，应用随机裁剪和颜色增强。训练 1,513 次，每次呈现 1,024 个起点，共 1,549,312 次。流式采样允许重复，P1 的完整历史帧序没有保存，因此这组只对齐数据版本、采样规则和数量。
+
+P2 和 P3 均从 P1 独立续训，F2 和 F3 均从 F1 独立续训。四组都重置优化器，更新 500 次，全局批量 256。P2 和 F2 只用真实示范。P3 随机混入仿真示范，按实际用量将 F3 的仿真起点数配平到各任务，T1 至 T4 分别为 6,402、6,426、6,353、6,369。P2、P3 共用动作块末端掩码规则，F2、F3 的共有真实位置使用相同帧和增强种子。为做严格的跨模型数据对照，另从 P0 和 O0 出发训练 P4 和 F4，共享固定顺序的 128,000 个真实起点并关闭随机增强。
+
+主实验使用四张 RTX 4090，训练种子 42，以 BF16 混合精度和 8 位 AdamW 优化，$\beta=(0.9,0.999)$，权重衰减为 0。首阶段与同序短训的峰值学习率为 $5\times10^{-5}$，分别预热 200、50 步。续训各组预热 50 步后从 $10^{-5}$ 余弦衰减至 $10^{-6}$。$\pi_0$ 更新视觉语言主干和动作专家、冻结词嵌入，约 27.11 亿可训练参数。OpenVLA 全量更新视觉编码器、投影层、语言模型与输出层，约 75.41 亿参数。F1 从第 101 步起将每卡批量由 4 改为 16，梯度累积次数由 64 改为 16，全局批量不变。
+
+\emphhead{课程主比较} 以 P0 为 Base。我们在四任务正式评测前指定混合续训末步 P3 为 Final，固定取第 500 步。补充实验继续使用该定义，不用复测成绩重新选择权重。P0 与 P3 的差值同时包含首阶段微调与混合续训的效果。若要衡量仿真数据带来的变化，应比较 P2 与 P3。
+
+\subsection{配对评测与指标}
+我们固定 \href{https://github.com/simpler-env/SimplerEnv}{SimplerEnv} 版本 \texttt{fea52fbb} 和 ManiSkill 版本 \texttt{eeb04c78}。T1 为把勺子放到毛巾上，T2 为把茄子放入篮子，T3 为把胡萝卜放到盘上，T4 为把绿色方块叠到黄色方块上。四项均采用原生物体与成功判据。
+
+\emphhead{如何固定初态} 用种子 20261113 将每项的 24 个原生布局与朝向组合分成互斥的四部分，训练占 12 组，验证、开发和正式各 4 组。在各组内对源物体的 $x,y$ 坐标分别施加 $[-6,6]$~mm 的均匀扰动。正式清单每项保存 30 个摆位，各自记录位置、姿态和环境种子。任务内编号 $i=0,\ldots,29$ 对应模型种子 $42+i$。各模型按清单重置，同一摆位逐一比对环境重置信息和首帧图像哈希。正式状态不进入示范训练。部分摆位已有历史评测记录，本文将本轮结果视为固定协议下的配对复测。
+
+\emphhead{每步如何执行} 相机画面统一缩放至 $224\times224$，中心裁剪保留 90\% 面积，再恢复至原输入尺寸。每个仿真控制步都重新观测，$\pi_0$ 只执行动作块的第一步，OpenVLA 执行单步解码结果。将旋转增量从欧拉角转换为控制器所需的轴角向量，夹爪输出大于 0.5 时发 $+1$（开），否则发 $-1$（闭）。环境以 5~Hz 推进，T2 上限 120 步，其余任务 60 步。中途达到成功条件仍继续执行，直至时间上限，读取末步 \texttt{info['success']}。无人工干预，策略异常或超时计失败。所有计分回合均完成规定步数。
+
+\emphhead{如何计分} 记模型 $m$ 在第 $k$ 项任务第 $i$ 个摆位的末步成功标志为 $Y_{mki}$。课程 A-WidowXScore 为
+\begin{equation}
+  S_m=\frac{100\%}{4}\sum_{k=1}^{4}
+       \left(\frac{1}{30}\sum_{i=1}^{30} Y_{mki}\right).
+  \label{eq:metric}
+\end{equation}
+比较模型 $a,b$ 时，按同一摆位统计从失败变为成功的次数 $n_{01}$，以及从成功变为失败的次数 $n_{10}$。四任务等样本量下，$S_b-S_a$ 为 $100(n_{01}-n_{10})/120$ 个百分点（pp）。所有差值均用未舍入的计数计算。

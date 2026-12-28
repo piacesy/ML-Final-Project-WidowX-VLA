@@ -1,0 +1,19 @@
+{
+  "train": {
+    "trajectories": 53192,
+    "raw_timesteps": 1999410,
+    "after_next_state_relabel": 1946218,
+    "labeled_trajectories": 38660,
+    "labeled_relabel_timesteps": 1344374,
+    "labeled_timesteps_with_100_step_training_cap": 1344334
+  },
+  "val": {
+    "trajectories": 6872,
+    "raw_timesteps": 256181,
+    "after_next_state_relabel": 249309,
+    "labeled_trajectories": 5147,
+    "labeled_relabel_timesteps": 178229,
+    "labeled_timesteps_with_100_step_training_cap": 178222
+  },
+  "sample_presentations_to_update_1513": 1549312
+}

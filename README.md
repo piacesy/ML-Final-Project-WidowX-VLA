@@ -1,0 +1,81 @@
+# 机器学习课程期末项目 · WidowX 四任务中的 π₀ 与 OpenVLA
+
+**固定训练预算后，用仿真示范替换约五分之一的真实数据，能让机械臂多完成多少任务？**
+
+[阅读中文报告（PDF，8 页）](report/report.pdf) · [复现实验](REPRODUCE.md) · [逐回合结果](report/evidence/main/episodes.csv) · [六段录像](report/videos) · [LaTeX 源码](report/main.tex)
+
+我们用 BridgeData V2 真实示范微调两种视觉语言动作模型，在 SimplerEnv 中对同一组 WidowX 摆位逐一比较。保持父权重和续训预算一致，加入成功仿真示范后，π₀ 多完成 **10/120** 局，OpenVLA 多完成 **21/120** 局。两者提升最多的任务都是胡萝卜放盘。所有结果均来自仿真，尚未进行实机测试。
+
+<p align="center"><img src="report/figures/net_success.png" width="670" alt="混合训练相对纯真实续训净增加的成功数，按四项任务分别统计"></p>
+
+## 先复核结果
+
+在仓库根目录运行以下命令。Python 3.10 或更高版本的标准库即可，无需模型权重、GPU 或网络。请保留 Python 的断言检查。
+
+```bash
+python report/verify.py
+python final_pj/stage2/matched_eval_queue.py --check
+```
+
+第一条命令核对 **3,588 条模型执行记录**、12.8 万个共享训练起点和 6 段录像。第二条命令读取初态并列出主实验任务。3,588 条记录由 1,200 局四任务主实验、80 局早期两任务评测、1,560 局补充实验和 748 局分层验证组成。同一摆位可以被不同权重和训练种子复用。
+
+## 方向一 · 同本体仿真示范能带来多少收益
+
+教师 P1 经过 1,332 次采集得到 400 条成功轨迹，每任务 80 条训练、20 条验证。P2 和 P3 都从 P1 开始，F2 和 F3 都从 F1 开始。各组续训 500 步，全局批量 256。混合组各使用 102,450 个真实起点和 25,550 个仿真起点。
+
+| 同一模型内的对照 | 纯真实续训 | 混合续训 | 新增成功 | 失去成功 | 净变化 |
+|---|---:|---:|---:|---:|---:|
+| π₀ · P2 → P3 | 23/120 | 33/120 | 22 | 12 | +8.33 个百分点 |
+| OpenVLA · F2 → F3 | 3/120 | 24/120 | 22 | 1 | +17.50 个百分点 |
+
+课程主比较预先指定 P0 为 Base、P3 第 500 步为 Final，成功率由 7.50% 升至 27.50%。这 20 个百分点包含首阶段 Bridge 微调的影响。上表单独衡量更换续训数据后的变化。
+
+## 方向二 · 两种模型在相同训练输入下有何差异
+
+P4 和 F4 分别从公开权重出发，按[完全相同的顺序](report/evidence/main/bridge_starts.csv)读取 128,000 个 Bridge 起点，关闭随机增强。两组分别完成 17 局和 19 局，仅有 3 局共同成功。相近的总分掩盖了不同的任务特长。
+
+π₀ 预测四步连续动作，使用机器人状态。OpenVLA 预测一步的七个动作词元。真实轨迹首帧保留在 OpenVLA 的输入序列中，训练时屏蔽该行损失。仿真首帧有实际控制命令，保留监督。两者有效监督量不同，详见[分片统计](report/evidence/main/P4_F4_labels.csv)和[完整训练记录](report/evidence/main/training.csv)。
+
+## 方向三 · 提升能否覆盖四项任务
+
+每项 30 个固定摆位，按末步的环境原生成功标志计分。表中四个任务列为成功局数，平均成功率按任务等权计算。早期两任务结果单独存放在[分套汇总](report/evidence/main/scores.csv)中。
+
+| 模型 | 训练设置 | 勺子放毛巾 | 茄子入篮 | 胡萝卜放盘 | 方块堆叠 | 平均成功率 |
+|---|---|---:|---:|---:|---:|---:|
+| P0 | π₀ 公开权重 | 4 | 1 | 0 | 4 | 7.50% |
+| P1 | P0 + Bridge | 9 | 10 | 4 | 3 | 21.67% |
+| P2 | P1 + 纯真实 | 7 | 11 | 4 | 1 | 19.17% |
+| **P3** | **P1 + 混合** | **10** | **10** | **12** | **1** | **27.50%** |
+| P4 | P0 + 同序短训 | 3 | 4 | 5 | 5 | 14.17% |
+| O0 | OpenVLA 公开权重 | 5 | 8 | 2 | 0 | 12.50% |
+| F1 | O0 + Bridge | 0 | 3 | 0 | 0 | 2.50% |
+| F2 | F1 + 纯真实 | 2 | 1 | 0 | 0 | 2.50% |
+| F3 | F1 + 混合 | 3 | 8 | 11 | 2 | 20.00% |
+| F4 | O0 + 同序短训 | 3 | 16 | 0 | 0 | 15.83% |
+
+[初态清单](report/evidence/main/stage2_states.json) · [成功数与推理用时](report/evidence/main/task_results.csv) · [协议和权重校验值](report/evidence/main/protocol.json)
+
+## 补充实验 · 失败发生在哪个阶段重要吗
+
+固定每轮 128,000 个起点中的 124,820 个，另 3,180 个位置分别使用成功轨迹（E1R）、从未抓住的轨迹（E2）或抓稳后失败的轨迹（E3）。在胡萝卜放盘和方块堆叠两项任务中，每个模型复测 60 个摆位，跨三个训练种子合计分别成功 **31/180、29/180、29/180**。E2 与 E3 各有 8 局仅自己成功。这些结果不足以说明某一类失败示范更有帮助。
+
+再看堆叠过程，三种子主对照的 270 局中有 105 局曾经满足成功条件，末步仅剩 6 局。回放另外 99 局，最后一次失去成功状态时，方块水平偏移均超出了容差。
+
+[分层验证](report/evidence/supplement/validation_strata.csv) · [跨种子对照](report/evidence/supplement/across_seeds.csv) · [方块事件](report/evidence/supplement/cube_events.csv) · [统计汇总](report/evidence/summary.json)
+
+## 案例录像
+
+| 任务与摆位 | 失败 | 成功 |
+|---|---|---|
+| 茄子入篮 · 0000 | [V1 · P4，茄子留在水槽](report/videos/P4_1_formal_0000.mp4) | [V2 · F4，进入左侧篮子](report/videos/F4_1_formal_0000.mp4) |
+| 胡萝卜放盘 · 0002 | [V3 · F2，末步仍握住胡萝卜](report/videos/F2_2_formal_0002.mp4) | [V4 · F3，胡萝卜落在盘上](report/videos/F3_2_formal_0002.mp4) |
+| 勺子放毛巾 · 0000 | — | [V5 · P3，勺子落在毛巾上](report/videos/P3_0_formal_0000.mp4) |
+| 方块堆叠 · 0001 | [V6 · P3，仍抓着绿色方块](report/videos/P3_3_formal_0001.mp4) | — |
+
+## 数据和代码来源
+
+- [BridgeData V2](https://rail-berkeley.github.io/bridgedata/) 由 Walke 等人发布，适用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[示例图像](report/figures/bridge.png)经缩放至 224 × 224。训练起点表是从公开训练集导出的索引。
+- 模型来自 [LeRobot π₀](https://huggingface.co/lerobot/pi0_old) 和 [OpenVLA](https://huggingface.co/openvla/openvla-7b)。训练与评测使用 [INT-ACT](https://github.com/ai4ce/INT-ACT)、[OpenVLA](https://github.com/openvla/openvla)、[SimplerEnv](https://github.com/simpler-env/SimplerEnv) 及其依赖。固定版本见[安装脚本](final_pj/scripts/setup.sh)和[来源清单](report/evidence/main/sources.json)。
+- 中文报告使用 CVPR 2027 作者模板。文末说明了大语言模型的辅助范围，参考文献见 [main.bib](report/main.bib)。
+
+本仓库提供匿名报告、实验代码、配置、数据索引、结果和选取的录像。完整 Bridge 数据、仿真训练轨迹和微调权重不随仓库分发。[P3 文件清单](report/evidence/main/P3.json)提供校验值。

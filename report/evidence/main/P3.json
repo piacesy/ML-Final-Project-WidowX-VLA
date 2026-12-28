@@ -1,0 +1,23 @@
+{
+  "setting": "P3",
+  "selection": "P3 step_500 fixed before formal evaluation; no test-based checkpoint selection",
+  "files": {
+    "model.safetensors": {
+      "bytes": 6476228128,
+      "sha256": "74a4459221140ae318844ff8159b058c91e18bb2573f63cef1382a397f6fdb75"
+    },
+    "config.json": {
+      "bytes": 1479,
+      "sha256": "e5d298317ef686e95cd9ffa4e02270e72f69c6dd4a56d210e7f973d8c7024f22"
+    },
+    "bridge_statistics.json": {
+      "bytes": 1900,
+      "sha256": "f2fac4a4f6aa64da5ec4aae7e64e1429e3da4d128f01c45bb22699fd3528eaad"
+    },
+    "model.json": {
+      "bytes": 1452,
+      "sha256": "0a9533f24ea5d6a4e33ec7badbe739ba1aec5747e26c2efc18e1f0e19bd36ffc"
+    }
+  },
+  "kind": "Full pi0 inference checkpoint; tokenizer and pinned code required; optimizer remains in original recovery checkpoint."
+}

@@ -1,0 +1,4451 @@
+{
+  "split": "formal",
+  "states": [
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 0,
+      "state_id": "2_formal_0000",
+      "native_group": [
+        0,
+        1
+      ],
+      "env_seed": 2677211374,
+      "model_seed": 42,
+      "init_xys": [
+        [
+          -0.23913213310464942,
+          -0.07372871943645365
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 1,
+      "state_id": "2_formal_0001",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 4142266871,
+      "model_seed": 43,
+      "init_xys": [
+        [
+          -0.09080111288629618,
+          -0.07819580790748804
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 2,
+      "state_id": "2_formal_0002",
+      "native_group": [
+        8,
+        0
+      ],
+      "env_seed": 2085245258,
+      "model_seed": 44,
+      "init_xys": [
+        [
+          -0.08834596343856523,
+          -0.07101464137918811
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 3,
+      "state_id": "2_formal_0003",
+      "native_group": [
+        6,
+        0
+      ],
+      "env_seed": 463513225,
+      "model_seed": 45,
+      "init_xys": [
+        [
+          -0.08104925656274507,
+          -0.07323875168548288
+        ],
+        [
+          -0.235,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 4,
+      "state_id": "2_formal_0004",
+      "native_group": [
+        0,
+        1
+      ],
+      "env_seed": 2598717314,
+      "model_seed": 46,
+      "init_xys": [
+        [
+          -0.23493210721055746,
+          -0.07102583178486542
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 5,
+      "state_id": "2_formal_0005",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 327042926,
+      "model_seed": 47,
+      "init_xys": [
+        [
+          -0.08193163211251701,
+          -0.07897064713319989
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 6,
+      "state_id": "2_formal_0006",
+      "native_group": [
+        8,
+        0
+      ],
+      "env_seed": 4174517871,
+      "model_seed": 48,
+      "init_xys": [
+        [
+          -0.0901939482202641,
+          -0.06980371368076352
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 7,
+      "state_id": "2_formal_0007",
+      "native_group": [
+        6,
+        0
+      ],
+      "env_seed": 3997767528,
+      "model_seed": 49,
+      "init_xys": [
+        [
+          -0.08091296471191871,
+          -0.06990026877302213
+        ],
+        [
+          -0.235,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 8,
+      "state_id": "2_formal_0008",
+      "native_group": [
+        0,
+        1
+      ],
+      "env_seed": 3556285733,
+      "model_seed": 50,
+      "init_xys": [
+        [
+          -0.23067188479586093,
+          -0.07955654432607917
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 9,
+      "state_id": "2_formal_0009",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 1362088586,
+      "model_seed": 51,
+      "init_xys": [
+        [
+          -0.08610020697766234,
+          -0.07935732411824657
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 10,
+      "state_id": "2_formal_0010",
+      "native_group": [
+        8,
+        0
+      ],
+      "env_seed": 2666612639,
+      "model_seed": 52,
+      "init_xys": [
+        [
+          -0.09081579329129354,
+          -0.0716398012209598
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 11,
+      "state_id": "2_formal_0011",
+      "native_group": [
+        6,
+        0
+      ],
+      "env_seed": 4156813813,
+      "model_seed": 53,
+      "init_xys": [
+        [
+          -0.08069769489642016,
+          -0.07711773834184162
+        ],
+        [
+          -0.235,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 12,
+      "state_id": "2_formal_0012",
+      "native_group": [
+        0,
+        1
+      ],
+      "env_seed": 1699312316,
+      "model_seed": 54,
+      "init_xys": [
+        [
+          -0.22901590770292063,
+          -0.07539922682682994
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 13,
+      "state_id": "2_formal_0013",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 3521790623,
+      "model_seed": 55,
+      "init_xys": [
+        [
+          -0.0886061553899324,
+          -0.07208690233353857
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 14,
+      "state_id": "2_formal_0014",
+      "native_group": [
+        8,
+        0
+      ],
+      "env_seed": 2012970175,
+      "model_seed": 56,
+      "init_xys": [
+        [
+          -0.08981027472607413,
+          -0.07012050002315146
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 15,
+      "state_id": "2_formal_0015",
+      "native_group": [
+        6,
+        0
+      ],
+      "env_seed": 3521164446,
+      "model_seed": 57,
+      "init_xys": [
+        [
+          -0.08480242720084263,
+          -0.07865333992096059
+        ],
+        [
+          -0.235,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 16,
+      "state_id": "2_formal_0016",
+      "native_group": [
+        0,
+        1
+      ],
+      "env_seed": 3303656602,
+      "model_seed": 58,
+      "init_xys": [
+        [
+          -0.2321029971765766,
+          -0.07074343638027406
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 17,
+      "state_id": "2_formal_0017",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 2221559097,
+      "model_seed": 59,
+      "init_xys": [
+        [
+          -0.08921769186989349,
+          -0.07123238080074026
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 18,
+      "state_id": "2_formal_0018",
+      "native_group": [
+        8,
+        0
+      ],
+      "env_seed": 3074957712,
+      "model_seed": 60,
+      "init_xys": [
+        [
+          -0.08267669143688929,
+          -0.07974317332108903
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 19,
+      "state_id": "2_formal_0019",
+      "native_group": [
+        6,
+        0
+      ],
+      "env_seed": 4008314226,
+      "model_seed": 61,
+      "init_xys": [
+        [
+          -0.08156527480401385,
+          -0.07260469321686591
+        ],
+        [
+          -0.235,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 20,
+      "state_id": "2_formal_0020",
+      "native_group": [
+        0,
+        1
+      ],
+      "env_seed": 2715029133,
+      "model_seed": 62,
+      "init_xys": [
+        [
+          -0.23930300633012555,
+          -0.07734540647649489
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 21,
+      "state_id": "2_formal_0021",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 2393060520,
+      "model_seed": 63,
+      "init_xys": [
+        [
+          -0.08108990228775131,
+          -0.07014707091710334
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 22,
+      "state_id": "2_formal_0022",
+      "native_group": [
+        8,
+        0
+      ],
+      "env_seed": 3939207126,
+      "model_seed": 64,
+      "init_xys": [
+        [
+          -0.07902982094239908,
+          -0.08008182155491367
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 23,
+      "state_id": "2_formal_0023",
+      "native_group": [
+        6,
+        0
+      ],
+      "env_seed": 3336065914,
+      "model_seed": 65,
+      "init_xys": [
+        [
+          -0.08659346033557984,
+          -0.06936898653145213
+        ],
+        [
+          -0.235,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 24,
+      "state_id": "2_formal_0024",
+      "native_group": [
+        0,
+        1
+      ],
+      "env_seed": 3531955161,
+      "model_seed": 66,
+      "init_xys": [
+        [
+          -0.24024409716804915,
+          -0.0745305102358991
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 25,
+      "state_id": "2_formal_0025",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 2686584486,
+      "model_seed": 67,
+      "init_xys": [
+        [
+          -0.08996640029268271,
+          -0.07492643943090142
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 26,
+      "state_id": "2_formal_0026",
+      "native_group": [
+        8,
+        0
+      ],
+      "env_seed": 3324737221,
+      "model_seed": 68,
+      "init_xys": [
+        [
+          -0.08141299572810394,
+          -0.07581441333661862
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 27,
+      "state_id": "2_formal_0027",
+      "native_group": [
+        6,
+        0
+      ],
+      "env_seed": 617786832,
+      "model_seed": 69,
+      "init_xys": [
+        [
+          -0.07935036274369972,
+          -0.0734864085012961
+        ],
+        [
+          -0.235,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          6.123233995736766e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 28,
+      "state_id": "2_formal_0028",
+      "native_group": [
+        0,
+        1
+      ],
+      "env_seed": 3225558474,
+      "model_seed": 70,
+      "init_xys": [
+        [
+          -0.23446679560470374,
+          -0.08068718029178774
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_carrot_on_plate",
+      "partition": "formal",
+      "episode_id": 29,
+      "state_id": "2_formal_0029",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 3731320707,
+      "model_seed": 71,
+      "init_xys": [
+        [
+          -0.0828337675473155,
+          -0.07759085970234847
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          -0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 0,
+      "state_id": "3_formal_0000",
+      "native_group": [
+        16,
+        0
+      ],
+      "env_seed": 2186225479,
+      "model_seed": 42,
+      "init_xys": [
+        [
+          -0.25481460867769345,
+          0.09873857411944072
+        ],
+        [
+          -0.06,
+          -0.1
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 1,
+      "state_id": "3_formal_0001",
+      "native_group": [
+        3,
+        0
+      ],
+      "env_seed": 1369341744,
+      "model_seed": 43,
+      "init_xys": [
+        [
+          -0.21345387931029103,
+          0.04568645376675581
+        ],
+        [
+          -0.21000000000000002,
+          -0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 2,
+      "state_id": "3_formal_0002",
+      "native_group": [
+        2,
+        0
+      ],
+      "env_seed": 729452166,
+      "model_seed": 44,
+      "init_xys": [
+        [
+          -0.20884144915170202,
+          -0.05028006493477148
+        ],
+        [
+          -0.11,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 3,
+      "state_id": "3_formal_0003",
+      "native_group": [
+        0,
+        0
+      ],
+      "env_seed": 3170922457,
+      "model_seed": 45,
+      "init_xys": [
+        [
+          -0.21143018979262776,
+          -0.05162813926618121
+        ],
+        [
+          -0.21000000000000002,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 4,
+      "state_id": "3_formal_0004",
+      "native_group": [
+        16,
+        0
+      ],
+      "env_seed": 1820067803,
+      "model_seed": 46,
+      "init_xys": [
+        [
+          -0.2562469275966917,
+          0.09508155104380484
+        ],
+        [
+          -0.06,
+          -0.1
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 5,
+      "state_id": "3_formal_0005",
+      "native_group": [
+        3,
+        0
+      ],
+      "env_seed": 3051411369,
+      "model_seed": 47,
+      "init_xys": [
+        [
+          -0.20480924358484678,
+          0.045109280693872204
+        ],
+        [
+          -0.21000000000000002,
+          -0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 6,
+      "state_id": "3_formal_0006",
+      "native_group": [
+        2,
+        0
+      ],
+      "env_seed": 3420786325,
+      "model_seed": 48,
+      "init_xys": [
+        [
+          -0.21552984768392436,
+          -0.04661066462983553
+        ],
+        [
+          -0.11,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 7,
+      "state_id": "3_formal_0007",
+      "native_group": [
+        0,
+        0
+      ],
+      "env_seed": 2653906265,
+      "model_seed": 49,
+      "init_xys": [
+        [
+          -0.21251461968935156,
+          -0.052328838708549666
+        ],
+        [
+          -0.21000000000000002,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 8,
+      "state_id": "3_formal_0008",
+      "native_group": [
+        16,
+        0
+      ],
+      "env_seed": 3827624716,
+      "model_seed": 50,
+      "init_xys": [
+        [
+          -0.2560402948964069,
+          0.09450201675682916
+        ],
+        [
+          -0.06,
+          -0.1
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 9,
+      "state_id": "3_formal_0009",
+      "native_group": [
+        3,
+        0
+      ],
+      "env_seed": 1568854866,
+      "model_seed": 51,
+      "init_xys": [
+        [
+          -0.21456441889277272,
+          0.05048453417454446
+        ],
+        [
+          -0.21000000000000002,
+          -0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 10,
+      "state_id": "3_formal_0010",
+      "native_group": [
+        2,
+        0
+      ],
+      "env_seed": 2676127631,
+      "model_seed": 52,
+      "init_xys": [
+        [
+          -0.21122567658334018,
+          -0.05385034295077285
+        ],
+        [
+          -0.11,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 11,
+      "state_id": "3_formal_0011",
+      "native_group": [
+        0,
+        0
+      ],
+      "env_seed": 3309499415,
+      "model_seed": 53,
+      "init_xys": [
+        [
+          -0.21040699587932238,
+          -0.04424444168451713
+        ],
+        [
+          -0.21000000000000002,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 12,
+      "state_id": "3_formal_0012",
+      "native_group": [
+        16,
+        0
+      ],
+      "env_seed": 3248397937,
+      "model_seed": 54,
+      "init_xys": [
+        [
+          -0.2651420021303577,
+          0.10253557834869884
+        ],
+        [
+          -0.06,
+          -0.1
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 13,
+      "state_id": "3_formal_0013",
+      "native_group": [
+        3,
+        0
+      ],
+      "env_seed": 3879869403,
+      "model_seed": 55,
+      "init_xys": [
+        [
+          -0.21064451687481014,
+          0.04685892958959822
+        ],
+        [
+          -0.21000000000000002,
+          -0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 14,
+      "state_id": "3_formal_0014",
+      "native_group": [
+        2,
+        0
+      ],
+      "env_seed": 3191902437,
+      "model_seed": 56,
+      "init_xys": [
+        [
+          -0.21544747690052493,
+          -0.04729693641843276
+        ],
+        [
+          -0.11,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 15,
+      "state_id": "3_formal_0015",
+      "native_group": [
+        0,
+        0
+      ],
+      "env_seed": 3229772291,
+      "model_seed": 57,
+      "init_xys": [
+        [
+          -0.21557897795943526,
+          -0.044910349046175545
+        ],
+        [
+          -0.21000000000000002,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 16,
+      "state_id": "3_formal_0016",
+      "native_group": [
+        16,
+        0
+      ],
+      "env_seed": 2514997787,
+      "model_seed": 58,
+      "init_xys": [
+        [
+          -0.2584313302319235,
+          0.09645689100095191
+        ],
+        [
+          -0.06,
+          -0.1
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 17,
+      "state_id": "3_formal_0017",
+      "native_group": [
+        3,
+        0
+      ],
+      "env_seed": 2589448534,
+      "model_seed": 59,
+      "init_xys": [
+        [
+          -0.21532674330602192,
+          0.04988425756194724
+        ],
+        [
+          -0.21000000000000002,
+          -0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 18,
+      "state_id": "3_formal_0018",
+      "native_group": [
+        2,
+        0
+      ],
+      "env_seed": 3642962227,
+      "model_seed": 60,
+      "init_xys": [
+        [
+          -0.21567687646328873,
+          -0.04885025831850394
+        ],
+        [
+          -0.11,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 19,
+      "state_id": "3_formal_0019",
+      "native_group": [
+        0,
+        0
+      ],
+      "env_seed": 4259812607,
+      "model_seed": 61,
+      "init_xys": [
+        [
+          -0.21252048273287846,
+          -0.05429266864942905
+        ],
+        [
+          -0.21000000000000002,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 20,
+      "state_id": "3_formal_0020",
+      "native_group": [
+        16,
+        0
+      ],
+      "env_seed": 159405943,
+      "model_seed": 62,
+      "init_xys": [
+        [
+          -0.2638828074026984,
+          0.09884530866293384
+        ],
+        [
+          -0.06,
+          -0.1
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 21,
+      "state_id": "3_formal_0021",
+      "native_group": [
+        3,
+        0
+      ],
+      "env_seed": 891610920,
+      "model_seed": 63,
+      "init_xys": [
+        [
+          -0.20617134784893912,
+          0.05228926556314645
+        ],
+        [
+          -0.21000000000000002,
+          -0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 22,
+      "state_id": "3_formal_0022",
+      "native_group": [
+        2,
+        0
+      ],
+      "env_seed": 1671437943,
+      "model_seed": 64,
+      "init_xys": [
+        [
+          -0.20497718969768133,
+          -0.0528307372383137
+        ],
+        [
+          -0.11,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 23,
+      "state_id": "3_formal_0023",
+      "native_group": [
+        0,
+        0
+      ],
+      "env_seed": 1604699269,
+      "model_seed": 65,
+      "init_xys": [
+        [
+          -0.2056236296026449,
+          -0.054607068597680095
+        ],
+        [
+          -0.21000000000000002,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 24,
+      "state_id": "3_formal_0024",
+      "native_group": [
+        16,
+        0
+      ],
+      "env_seed": 2641819336,
+      "model_seed": 66,
+      "init_xys": [
+        [
+          -0.26480684662014947,
+          0.09987865068020943
+        ],
+        [
+          -0.06,
+          -0.1
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 25,
+      "state_id": "3_formal_0025",
+      "native_group": [
+        3,
+        0
+      ],
+      "env_seed": 3667355870,
+      "model_seed": 67,
+      "init_xys": [
+        [
+          -0.2048046135172537,
+          0.04515098449663292
+        ],
+        [
+          -0.21000000000000002,
+          -0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 26,
+      "state_id": "3_formal_0026",
+      "native_group": [
+        2,
+        0
+      ],
+      "env_seed": 904031090,
+      "model_seed": 68,
+      "init_xys": [
+        [
+          -0.2062316290648506,
+          -0.051451801286220254
+        ],
+        [
+          -0.11,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 27,
+      "state_id": "3_formal_0027",
+      "native_group": [
+        0,
+        0
+      ],
+      "env_seed": 2237045708,
+      "model_seed": 69,
+      "init_xys": [
+        [
+          -0.20498314712220322,
+          -0.052353120985944156
+        ],
+        [
+          -0.21000000000000002,
+          0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 28,
+      "state_id": "3_formal_0028",
+      "native_group": [
+        16,
+        0
+      ],
+      "env_seed": 979700064,
+      "model_seed": 70,
+      "init_xys": [
+        [
+          -0.258214255599116,
+          0.10464234999789916
+        ],
+        [
+          -0.06,
+          -0.1
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_stack_cube",
+      "partition": "formal",
+      "episode_id": 29,
+      "state_id": "3_formal_0029",
+      "native_group": [
+        3,
+        0
+      ],
+      "env_seed": 747930866,
+      "model_seed": 71,
+      "init_xys": [
+        [
+          -0.21330212227832177,
+          0.04517584269846761
+        ],
+        [
+          -0.21000000000000002,
+          -0.05
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 0,
+      "state_id": "0_formal_0000",
+      "native_group": [
+        7,
+        0
+      ],
+      "env_seed": 3567955055,
+      "model_seed": 42,
+      "init_xys": [
+        [
+          -0.08165002725114005,
+          -0.06914118583801503
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 1,
+      "state_id": "0_formal_0001",
+      "native_group": [
+        11,
+        1
+      ],
+      "env_seed": 4033846065,
+      "model_seed": 43,
+      "init_xys": [
+        [
+          -0.08391538921529657,
+          0.07991313288383528
+        ],
+        [
+          -0.085,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 2,
+      "state_id": "0_formal_0002",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 3669563623,
+      "model_seed": 44,
+      "init_xys": [
+        [
+          -0.08907730720951776,
+          -0.07732069125037953
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 3,
+      "state_id": "0_formal_0003",
+      "native_group": [
+        5,
+        1
+      ],
+      "env_seed": 234542433,
+      "model_seed": 45,
+      "init_xys": [
+        [
+          -0.22997997047051352,
+          0.07115017245258866
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 4,
+      "state_id": "0_formal_0004",
+      "native_group": [
+        7,
+        0
+      ],
+      "env_seed": 3100868292,
+      "model_seed": 46,
+      "init_xys": [
+        [
+          -0.08877107081823508,
+          -0.07453989082607668
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 5,
+      "state_id": "0_formal_0005",
+      "native_group": [
+        11,
+        1
+      ],
+      "env_seed": 3566649957,
+      "model_seed": 47,
+      "init_xys": [
+        [
+          -0.08279533089326244,
+          0.07898374375352668
+        ],
+        [
+          -0.085,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 6,
+      "state_id": "0_formal_0006",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 2104506542,
+      "model_seed": 48,
+      "init_xys": [
+        [
+          -0.0815511623679177,
+          -0.07317211050338121
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 7,
+      "state_id": "0_formal_0007",
+      "native_group": [
+        5,
+        1
+      ],
+      "env_seed": 3208821451,
+      "model_seed": 49,
+      "init_xys": [
+        [
+          -0.23604364778496637,
+          0.07429993045840007
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 8,
+      "state_id": "0_formal_0008",
+      "native_group": [
+        7,
+        0
+      ],
+      "env_seed": 3945891164,
+      "model_seed": 50,
+      "init_xys": [
+        [
+          -0.08121102731774796,
+          -0.07953568788652923
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 9,
+      "state_id": "0_formal_0009",
+      "native_group": [
+        11,
+        1
+      ],
+      "env_seed": 2008088302,
+      "model_seed": 51,
+      "init_xys": [
+        [
+          -0.08086968972358372,
+          0.07229413243425731
+        ],
+        [
+          -0.085,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 10,
+      "state_id": "0_formal_0010",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 313603030,
+      "model_seed": 52,
+      "init_xys": [
+        [
+          -0.08989591866901131,
+          -0.07474463440085324
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 11,
+      "state_id": "0_formal_0011",
+      "native_group": [
+        5,
+        1
+      ],
+      "env_seed": 1714872135,
+      "model_seed": 53,
+      "init_xys": [
+        [
+          -0.23274696969099076,
+          0.07204924106810358
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 12,
+      "state_id": "0_formal_0012",
+      "native_group": [
+        7,
+        0
+      ],
+      "env_seed": 892871719,
+      "model_seed": 54,
+      "init_xys": [
+        [
+          -0.08752738552930049,
+          -0.07065375843431396
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 13,
+      "state_id": "0_formal_0013",
+      "native_group": [
+        11,
+        1
+      ],
+      "env_seed": 451585424,
+      "model_seed": 55,
+      "init_xys": [
+        [
+          -0.08658800822906677,
+          0.08083492398691369
+        ],
+        [
+          -0.085,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 14,
+      "state_id": "0_formal_0014",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 1129501819,
+      "model_seed": 56,
+      "init_xys": [
+        [
+          -0.08486260180169386,
+          -0.07793556408743171
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 15,
+      "state_id": "0_formal_0015",
+      "native_group": [
+        5,
+        1
+      ],
+      "env_seed": 1211177527,
+      "model_seed": 57,
+      "init_xys": [
+        [
+          -0.2294701495565929,
+          0.07434496318409026
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 16,
+      "state_id": "0_formal_0016",
+      "native_group": [
+        7,
+        0
+      ],
+      "env_seed": 4288753314,
+      "model_seed": 58,
+      "init_xys": [
+        [
+          -0.09044481416304731,
+          -0.08095668650498064
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 17,
+      "state_id": "0_formal_0017",
+      "native_group": [
+        11,
+        1
+      ],
+      "env_seed": 3592354315,
+      "model_seed": 59,
+      "init_xys": [
+        [
+          -0.0901392765938865,
+          0.07926442773746648
+        ],
+        [
+          -0.085,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 18,
+      "state_id": "0_formal_0018",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 2837488424,
+      "model_seed": 60,
+      "init_xys": [
+        [
+          -0.08554971296146528,
+          -0.07230425619194022
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 19,
+      "state_id": "0_formal_0019",
+      "native_group": [
+        5,
+        1
+      ],
+      "env_seed": 259716805,
+      "model_seed": 61,
+      "init_xys": [
+        [
+          -0.2376593658569479,
+          0.07799682119136851
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 20,
+      "state_id": "0_formal_0020",
+      "native_group": [
+        7,
+        0
+      ],
+      "env_seed": 1218512117,
+      "model_seed": 62,
+      "init_xys": [
+        [
+          -0.09054422715987659,
+          -0.07409461318060984
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 21,
+      "state_id": "0_formal_0021",
+      "native_group": [
+        11,
+        1
+      ],
+      "env_seed": 3325143157,
+      "model_seed": 63,
+      "init_xys": [
+        [
+          -0.08241134303662244,
+          0.07159201740063346
+        ],
+        [
+          -0.085,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 22,
+      "state_id": "0_formal_0022",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 3815138848,
+      "model_seed": 64,
+      "init_xys": [
+        [
+          -0.09082507430272241,
+          -0.07443279713284658
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 23,
+      "state_id": "0_formal_0023",
+      "native_group": [
+        5,
+        1
+      ],
+      "env_seed": 2167281714,
+      "model_seed": 65,
+      "init_xys": [
+        [
+          -0.23797314143844947,
+          0.07129536993055154
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 24,
+      "state_id": "0_formal_0024",
+      "native_group": [
+        7,
+        0
+      ],
+      "env_seed": 656564047,
+      "model_seed": 66,
+      "init_xys": [
+        [
+          -0.09047431036727052,
+          -0.07731060355933632
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 25,
+      "state_id": "0_formal_0025",
+      "native_group": [
+        11,
+        1
+      ],
+      "env_seed": 2556835454,
+      "model_seed": 67,
+      "init_xys": [
+        [
+          -0.08476756380095311,
+          0.07853720033154626
+        ],
+        [
+          -0.085,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 26,
+      "state_id": "0_formal_0026",
+      "native_group": [
+        8,
+        1
+      ],
+      "env_seed": 4032903284,
+      "model_seed": 68,
+      "init_xys": [
+        [
+          -0.08196555484718307,
+          -0.07879176628009511
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 27,
+      "state_id": "0_formal_0027",
+      "native_group": [
+        5,
+        1
+      ],
+      "env_seed": 1847640678,
+      "model_seed": 69,
+      "init_xys": [
+        [
+          -0.23545864380672196,
+          0.08088853699746237
+        ],
+        [
+          -0.085,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 28,
+      "state_id": "0_formal_0028",
+      "native_group": [
+        7,
+        0
+      ],
+      "env_seed": 820345998,
+      "model_seed": 70,
+      "init_xys": [
+        [
+          -0.09011425380335827,
+          -0.07789413321845688
+        ],
+        [
+          -0.235,
+          0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_spoon_on_towel",
+      "partition": "formal",
+      "episode_id": 29,
+      "state_id": "0_formal_0029",
+      "native_group": [
+        11,
+        1
+      ],
+      "env_seed": 1292832355,
+      "model_seed": 71,
+      "init_xys": [
+        [
+          -0.0812218698507218,
+          0.07307800314015458
+        ],
+        [
+          -0.085,
+          -0.075
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865475
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 0,
+      "state_id": "1_formal_0000",
+      "native_group": [
+        1,
+        2
+      ],
+      "env_seed": 653039651,
+      "model_seed": 42,
+      "init_xys": [
+        [
+          -0.11544424643949733,
+          0.19799856471661248
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 1,
+      "state_id": "1_formal_0001",
+      "native_group": [
+        0,
+        2
+      ],
+      "env_seed": 728811840,
+      "model_seed": 43,
+      "init_xys": [
+        [
+          -0.11389349119453539,
+          0.1884245286941311
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 2,
+      "state_id": "1_formal_0002",
+      "native_group": [
+        6,
+        2
+      ],
+      "env_seed": 2781447743,
+      "model_seed": 44,
+      "init_xys": [
+        [
+          -0.09549383824336014,
+          0.2082495954933313
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 3,
+      "state_id": "1_formal_0003",
+      "native_group": [
+        7,
+        2
+      ],
+      "env_seed": 2974603075,
+      "model_seed": 45,
+      "init_xys": [
+        [
+          -0.09164098963938101,
+          0.22143468302026217
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 4,
+      "state_id": "1_formal_0004",
+      "native_group": [
+        1,
+        2
+      ],
+      "env_seed": 2012952066,
+      "model_seed": 46,
+      "init_xys": [
+        [
+          -0.11104253470776715,
+          0.2058139253238114
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 5,
+      "state_id": "1_formal_0005",
+      "native_group": [
+        0,
+        2
+      ],
+      "env_seed": 884106007,
+      "model_seed": 47,
+      "init_xys": [
+        [
+          -0.11869033940676903,
+          0.1885432148078026
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 6,
+      "state_id": "1_formal_0006",
+      "native_group": [
+        6,
+        2
+      ],
+      "env_seed": 2672766864,
+      "model_seed": 48,
+      "init_xys": [
+        [
+          -0.0957694116447009,
+          0.20870541064450254
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 7,
+      "state_id": "1_formal_0007",
+      "native_group": [
+        7,
+        2
+      ],
+      "env_seed": 2027208943,
+      "model_seed": 49,
+      "init_xys": [
+        [
+          -0.0894965253803967,
+          0.21647727883155438
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 8,
+      "state_id": "1_formal_0008",
+      "native_group": [
+        1,
+        2
+      ],
+      "env_seed": 4164037567,
+      "model_seed": 50,
+      "init_xys": [
+        [
+          -0.11917998362207571,
+          0.19741904372337762
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 9,
+      "state_id": "1_formal_0009",
+      "native_group": [
+        0,
+        2
+      ],
+      "env_seed": 3664615963,
+      "model_seed": 51,
+      "init_xys": [
+        [
+          -0.11113673165441741,
+          0.19341862332346843
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 10,
+      "state_id": "1_formal_0010",
+      "native_group": [
+        6,
+        2
+      ],
+      "env_seed": 2144199415,
+      "model_seed": 52,
+      "init_xys": [
+        [
+          -0.09604739351309659,
+          0.2090014887108539
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 11,
+      "state_id": "1_formal_0011",
+      "native_group": [
+        7,
+        2
+      ],
+      "env_seed": 3762830005,
+      "model_seed": 53,
+      "init_xys": [
+        [
+          -0.09807871757858093,
+          0.22000712010481005
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 12,
+      "state_id": "1_formal_0012",
+      "native_group": [
+        1,
+        2
+      ],
+      "env_seed": 1684737991,
+      "model_seed": 54,
+      "init_xys": [
+        [
+          -0.11335448807650628,
+          0.20457549624706262
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 13,
+      "state_id": "1_formal_0013",
+      "native_group": [
+        0,
+        2
+      ],
+      "env_seed": 2181858813,
+      "model_seed": 55,
+      "init_xys": [
+        [
+          -0.11008409300491839,
+          0.19096373336369069
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 14,
+      "state_id": "1_formal_0014",
+      "native_group": [
+        6,
+        2
+      ],
+      "env_seed": 4039564226,
+      "model_seed": 56,
+      "init_xys": [
+        [
+          -0.0963553534679533,
+          0.20833070090998365
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 15,
+      "state_id": "1_formal_0015",
+      "native_group": [
+        7,
+        2
+      ],
+      "env_seed": 1636533243,
+      "model_seed": 57,
+      "init_xys": [
+        [
+          -0.08971783962941626,
+          0.22505497848960934
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 16,
+      "state_id": "1_formal_0016",
+      "native_group": [
+        1,
+        2
+      ],
+      "env_seed": 2488913662,
+      "model_seed": 58,
+      "init_xys": [
+        [
+          -0.11134303849315468,
+          0.19636250026967114
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 17,
+      "state_id": "1_formal_0017",
+      "native_group": [
+        0,
+        2
+      ],
+      "env_seed": 3581919417,
+      "model_seed": 59,
+      "init_xys": [
+        [
+          -0.11089449225507401,
+          0.18539858805982404
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 18,
+      "state_id": "1_formal_0018",
+      "native_group": [
+        6,
+        2
+      ],
+      "env_seed": 1469687914,
+      "model_seed": 60,
+      "init_xys": [
+        [
+          -0.08992400221238421,
+          0.2119911761182289
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 19,
+      "state_id": "1_formal_0019",
+      "native_group": [
+        7,
+        2
+      ],
+      "env_seed": 3074138608,
+      "model_seed": 61,
+      "init_xys": [
+        [
+          -0.09165598604112896,
+          0.21520283914753133
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 20,
+      "state_id": "1_formal_0020",
+      "native_group": [
+        1,
+        2
+      ],
+      "env_seed": 1283919877,
+      "model_seed": 62,
+      "init_xys": [
+        [
+          -0.11192443036837088,
+          0.19612122598424722
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 21,
+      "state_id": "1_formal_0021",
+      "native_group": [
+        0,
+        2
+      ],
+      "env_seed": 2335138729,
+      "model_seed": 63,
+      "init_xys": [
+        [
+          -0.11636270908047901,
+          0.18511872606948432
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 22,
+      "state_id": "1_formal_0022",
+      "native_group": [
+        6,
+        2
+      ],
+      "env_seed": 2876449854,
+      "model_seed": 64,
+      "init_xys": [
+        [
+          -0.09178653120453005,
+          0.20963411906314977
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 23,
+      "state_id": "1_formal_0023",
+      "native_group": [
+        7,
+        2
+      ],
+      "env_seed": 1422738446,
+      "model_seed": 65,
+      "init_xys": [
+        [
+          -0.10015385830828384,
+          0.2220382459204448
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 24,
+      "state_id": "1_formal_0024",
+      "native_group": [
+        1,
+        2
+      ],
+      "env_seed": 2673420085,
+      "model_seed": 66,
+      "init_xys": [
+        [
+          -0.10957489065484574,
+          0.20644859625487072
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 25,
+      "state_id": "1_formal_0025",
+      "native_group": [
+        0,
+        2
+      ],
+      "env_seed": 3635623912,
+      "model_seed": 67,
+      "init_xys": [
+        [
+          -0.11172128764442889,
+          0.1947646583715868
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 26,
+      "state_id": "1_formal_0026",
+      "native_group": [
+        6,
+        2
+      ],
+      "env_seed": 1463976533,
+      "model_seed": 68,
+      "init_xys": [
+        [
+          -0.09072094018123562,
+          0.21479401303759335
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 27,
+      "state_id": "1_formal_0027",
+      "native_group": [
+        7,
+        2
+      ],
+      "env_seed": 1848504034,
+      "model_seed": 69,
+      "init_xys": [
+        [
+          -0.09060520024274893,
+          0.22000406855573154
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 28,
+      "state_id": "1_formal_0028",
+      "native_group": [
+        1,
+        2
+      ],
+      "env_seed": 3083775889,
+      "model_seed": 70,
+      "init_xys": [
+        [
+          -0.1149312566860085,
+          0.19502265233281432
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "task": "widowx_put_eggplant_in_basket",
+      "partition": "formal",
+      "episode_id": 29,
+      "state_id": "1_formal_0029",
+      "native_group": [
+        0,
+        2
+      ],
+      "env_seed": 908980371,
+      "model_seed": 71,
+      "init_xys": [
+        [
+          -0.1141162707168081,
+          0.18761658609335
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0.0,
+          0.0,
+          -0.3826834323650898
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "max_steps": 120
+    }
+  ],
+  "manifest_sha256": "bc41e25bdf690b6e6bbce8bb86179c4aaa715f2ae2bb0597da933431bcd14864",
+  "scripts": {
+    "matched_eval_client.py": "922bf1a82ae6fa95a1136133e214456e65f14bf404c0665250ea45d6664cd4b0",
+    "pi0_server.py": "5305d204be72b9fe607e9872e86c5755faaa65770670227466bdbeb09782fd4a",
+    "matched_eval_queue.py": "3e3d45d17945050b890b374b9fa40cb873e17fa30650779985813dd3a08f8845"
+  }
+}

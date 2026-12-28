@@ -1,0 +1,25 @@
+{
+  "total_attempts": 1332,
+  "counts": {
+    "widowx_carrot_on_plate": {
+      "attempts": 430,
+      "successes": 100,
+      "exceptions": 0
+    },
+    "widowx_put_eggplant_in_basket": {
+      "attempts": 126,
+      "successes": 100,
+      "exceptions": 0
+    },
+    "widowx_spoon_on_towel": {
+      "attempts": 246,
+      "successes": 100,
+      "exceptions": 0
+    },
+    "widowx_stack_cube": {
+      "attempts": 530,
+      "successes": 100,
+      "exceptions": 0
+    }
+  }
+}

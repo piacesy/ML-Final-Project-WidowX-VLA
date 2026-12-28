@@ -1,0 +1,55 @@
+{
+  "episodes": 1280,
+  "protocol_id": "c01cd7ba0576def9cb043c5b038ff52e17a7da33fa9dbb4e6ab907a32a3770cf",
+  "paired_resets": true,
+  "manifests": {
+    "stage2": "bc41e25bdf690b6e6bbce8bb86179c4aaa715f2ae2bb0597da933431bcd14864",
+    "course": "9b38acf2b76c17a917aea6c8d0cbceffcc654039486c2f9edb8c1a6072ce15e2"
+  },
+  "files": {
+    "matched_eval_queue.py": "3e3d45d17945050b890b374b9fa40cb873e17fa30650779985813dd3a08f8845",
+    "matched_eval_client.py": "bee82645cb205d425ea3f04a0d426908688d23154301a1f197c0ad424782f9cd",
+    "pi0_server.py": "5305d204be72b9fe607e9872e86c5755faaa65770670227466bdbeb09782fd4a",
+    "openvla_server.py": "fa9bc45b01ef9dea7cab57375fb139375637e3302f2382715d705c7e637b624e",
+    "openvla_shared.py": "b0279feeed6b64eecb485db01b5a666a031d9e1c27cb52e18b97d6afaf2d77f3",
+    "rollout.py": "e784714c80473b59faec07ee0dc0f2509ab9121a4a8dd85b928cc8aa14ae9d15",
+    "bridge_statistics.json": "f2fac4a4f6aa64da5ec4aae7e64e1429e3da4d128f01c45bb22699fd3528eaad",
+    "model.json": "0a9533f24ea5d6a4e33ec7badbe739ba1aec5747e26c2efc18e1f0e19bd36ffc"
+  },
+  "per_model": {
+    "P0": {
+      "checkpoint_sha256": "229db1ecbab7025e02a6bc7e251dce6ca2a8102351b78ada462d2a5a46440b72"
+    },
+    "P1": {
+      "checkpoint_sha256": "b52eba67a88209eeb322624a1629722bc74036ad248397a7e8fc7f32111961b1"
+    },
+    "P2": {
+      "checkpoint_sha256": "42de39a2414d2d811502375ef6c0eaeccbcc267009db3b483be0bee5a7dd4997"
+    },
+    "P3": {
+      "checkpoint_sha256": "74a4459221140ae318844ff8159b058c91e18bb2573f63cef1382a397f6fdb75"
+    },
+    "P4": {
+      "checkpoint_sha256": "62d8b3eb5c3623e662715b6a1f098b4d1e21fffbf76fa844fba762dc22ae7f26"
+    },
+    "O0": {
+      "checkpoint_sha256": "cf2060ea854645a94dc6ec5e7b5090a002e632bf31432d60207edfbb684fe644"
+    },
+    "F1": {
+      "checkpoint_sha256": "59967a8016bc985ea883abc72f553fbed75a419db01b5f4f387154b876f394a8",
+      "action_stats_sha256": "893001c32cc2a7201cff1d9988ecb542a355f39b20a5c4e79c408ccf7ed98c5e"
+    },
+    "F2": {
+      "checkpoint_sha256": "d4262e1c051280d95ad5642dcdd26fa9533cf08256daf1ab2a869de84ee8b7db",
+      "action_stats_sha256": "893001c32cc2a7201cff1d9988ecb542a355f39b20a5c4e79c408ccf7ed98c5e"
+    },
+    "F3": {
+      "checkpoint_sha256": "57bb5365d3129e3be91e0d212ac525cdbd44189fa01bda83422c6405d8cf8074",
+      "action_stats_sha256": "893001c32cc2a7201cff1d9988ecb542a355f39b20a5c4e79c408ccf7ed98c5e"
+    },
+    "F4": {
+      "checkpoint_sha256": "10e7f37afda065081925bf9d04219eedc1f1b33d6a67c70893813579a99a0d8d",
+      "action_stats_sha256": "893001c32cc2a7201cff1d9988ecb542a355f39b20a5c4e79c408ccf7ed98c5e"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cube_offsets.png}
+\caption{\textbf{方块在搬运后能否保持对准？} 两条曲线均来自 E2、种子 42，展示不同摆位下两方块中心的水平间距。阴影标记约 24.21~mm 的水平容差范围，成功还要求满足高度和接触条件。这里的 0001 是 E2 的回合，与图~\ref{fig:cases} 中 P3 的 V6 使用同一摆位、不同权重。}
+\label{fig:cube}
+\end{figure}
+
+\subsection{方块堆叠为何在末步失败}
+在三种子主对照的 $3\times3\times30=270$ 个方块回合中，105 局曾触发原生成功条件。首次触发时，105 局的夹爪均仍抓着绿色方块。原生判据允许机械臂接触源物体，不要求已经松开夹爪。因此中途一次满足几何条件，并不意味着物体能独立保持在目标上。
+
+最终只有 6 局成功。为检查其余 99 局如何失去成功状态，我们按原始动作逐步回放，并找出每局最后一次由成功转为失败的时刻。
+
+在这 99 个时刻，方块中心的水平间距全部超出容差。其中有 92 局的高度和接触条件仍然满足，74 局仍在抓持。后两个计数有重叠。若把“中途成功过”当作完成，方块成绩会从 6/270 变为 105/270，掩盖搬运结束后的失误。
+
+图~\ref{fig:cube} 展示两个例子。E2 在 0001 号摆位的第 21 至 33 步满足成功条件，第 34 步仍在抓持，水平间距从 22.22~mm 增至 25.67~mm，越过容差。0022 号则在第 43 步首次成功，第 47 步发出开爪命令，末步方块保持接触，水平间距为 12.17~mm。这提示应检查对准后的横向移动和松爪时机，具体控制分量的作用仍需实验验证。
+
+\section{讨论与结论}
+\emphhead{哪些结果较为一致} 同一模型、父权重和更新预算下，替换约五分之一的训练起点使两种策略的平均成功率都提高，最明显的收益出现在萝卜放盘。两模型用同序真实示范训练时，总成功数接近，却擅长不同任务。将任务扩展到方块堆叠后，抓稳与最终放置之间的差距成为最明显的限制。
+
+\emphhead{哪些问题尚未解决} 主实验中，目标任务的视觉背景、成功轨迹筛选和动作分布同时改变。两种策略又都使用 P1 生成的示范，结果可能受教师特长影响。每任务仅有四组正式布局，补充实验复用历史状态，三次训练也不足以代表更大范围的随机性。所有成绩限定于所用仿真环境，尚无实机迁移证据。
+
+\emphhead{下一步如何验证} 可固定摆位、起点数与有效动作数，只替换抓稳后对准、松爪和撤离的动作。再用全新布局同时测量抓稳率、首次对准后保持至末步的比例和末步成功率，检验后段示范能否改善堆叠。
+
+% With Fandol the last few lines of the discussion can already be in
+% the next page's first column. Keep the template's dimensions unchanged.
+\makeatletter
+\if@firstcolumn\else\clearpage\fi
+\makeatother
+\section{复现信息与小组分工}
+\label{sec:repro}
+\emphhead{实验记录} 主实验包括四任务 $10\times120$ 局和早期两任务 $4\times20$ 局，合计 1,280 局。补充实验包括 13 次独立续训后的 1,560 局配对复测与固定权重的 748 局分层验证。共核对 3,588 条模型执行记录，执行异常为 0。教师采集和动作回放另计。各模型共用摆位。
+
+\emphhead{代码与权重} \href{\CodeURL}{项目仓库}提供训练和评测脚本、预训练权重版本与复现实验的步骤。P3 选定第 500 步，权重文件 SHA-256 前缀为 \texttt{74a44592}。仓库附完整校验值，不含微调权重和训练数据。推理使用 INT-ACT、LeRobot、PaliGemma 分词器和 Bridge 统计量。
+
+\emphhead{核查方式} 在项目根目录运行 \texttt{python}~\nolinkurl{report/verify.py} 可在 CPU 上复算统计结果。\nolinkurl{report/evidence/main/} 保存初态、逐回合结果和训练日志摘录，\nolinkurl{report/evidence/supplement/} 保存分层验证、跨种子配对及回放记录。图~\ref{fig:cases} 的六个编号链接至\href{\CodeURL/tree/main/report/videos}{案例录像}。
+
+\begin{table}[ht]
+\centering\tighttable
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{7.4em}L@{}}
+\toprule
+工作方向 & 主要工作\\
+\midrule
+实验设计 & 设计配对实验并冻结协议，对齐训练预算，核对主实验的 1,280 个回合。\\
+\addlinespace[3pt]
+仿真示范 & 采集并筛选 400 条成功示范，整理案例视频和复现说明。\\
+\addlinespace[3pt]
+OpenVLA 训练 & 完成 F1 至 F4 全参数训练，配置 FSDP 分片并检查显存使用。\\
+\addlinespace[3pt]
+$\pi_0$ 训练 & 完成 Bridge 首阶段微调、P2 纯真实续训、P3 混合续训和损失记录。\\
+\addlinespace[3pt]
+仿真评测 & 搭建 SimplerEnv 闭环评测环境，适配动作，统一相机图像和裁剪，复核案例。\\
+\bottomrule
+\end{tabularx}
+\caption{\textbf{项目分工。} 全员共同参与联调和结果复核。}
+\label{tab:team}
+\end{table}
+
+\makeatletter
+\if@firstcolumn\newpage\fi
+\makeatother
+\section*{大语言模型使用说明（LLM Usage Statement）}
+项目使用 OpenAI Codex 辅助检索文献、编写与调试训练和评测代码、运行实验、核查日志、整理图表及撰写和修订中文报告。成绩依据逐回合记录计算。示范图像取自 BridgeData V2，案例帧取自保存的仿真录像。

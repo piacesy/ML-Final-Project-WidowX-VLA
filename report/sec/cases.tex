@@ -1,0 +1,19 @@
+\begin{figure*}[t]
+\centering
+\newcommand{\casepanel}[3]{%
+\begin{minipage}[t]{.489\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/#1.jpg}\par
+  \small\Clip{#1}{\textbf{#2}}\enspace #3
+\end{minipage}}
+\casepanel{P4_1_formal_0000}{V1\quad P4}{茄子留在水槽内，失败}\hfill
+\casepanel{F4_1_formal_0000}{V2\quad F4}{茄子进入左侧篮子，成功}\par
+\smallskip
+\casepanel{F2_2_formal_0002}{V3\quad F2}{仍握着胡萝卜，失败}\hfill
+\casepanel{F3_2_formal_0002}{V4\quad F3}{胡萝卜落在盘上，成功}\par
+\smallskip
+\casepanel{P3_0_formal_0000}{V5\quad P3}{勺子落在毛巾上，成功}\hfill
+\casepanel{P3_3_formal_0001}{V6\quad P3}{仍握着绿色方块，失败}
+\caption{\textbf{六段仿真录像中的操作过程。} 每条图带从左到右为初始帧、执行至三分之一及末帧。第一行取第 0、40、120 步，第二、三行取第 0、20、60 步。前两行各自共享初态，第三行是同一模型在两种不同任务上的案例。V1 至 V6 对应随附 \texttt{videos/} 中的原始录像。}
+\label{fig:cases}
+\end{figure*}

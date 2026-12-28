@@ -1,0 +1,54 @@
+name: stage2_P4
+seed: 42
+rank_seed_stride: 1000
+use_torch_compile: true
+use_amp: true
+use_bf16: true
+use_wandb: false
+fail_on_nonfinite: true
+use_model_scheduler_config: true
+mechanism: ddp
+global_batch_size: 256
+per_device_batch_size: 16
+n_updates: 500
+save_model_freq: 500
+recovery_save_freq: 100
+log_freq: 1
+eval_freq: 100
+eval_size: 256
+freeze_lm_head: true
+freeze_vlm: false
+projection_only: false
+strict_checkpoint_load: true
+resume_run: false
+load_from_checkpoint: ${ML_WORKSPACE}/checkpoints/pi0-official-intact-init
+data:
+  train:
+    data_path: ${ML_WORKSPACE}/data/bridge_shared_stage2
+    dataset_mix: bridge_shared
+    dataset_statistics_paths:
+      bridge_dataset: ${ML_WORKSPACE}/data/widowx_stage2_v2_rlds/statistics/bridge_dataset.json
+      widowx_sim_spoon: ${ML_WORKSPACE}/data/widowx_stage2_v2_rlds/statistics/widowx_sim_spoon.json
+      widowx_sim_eggplant: ${ML_WORKSPACE}/data/widowx_stage2_v2_rlds/statistics/widowx_sim_eggplant.json
+      widowx_sim_carrot: ${ML_WORKSPACE}/data/widowx_stage2_v2_rlds/statistics/widowx_sim_carrot.json
+      widowx_sim_cube: ${ML_WORKSPACE}/data/widowx_stage2_v2_rlds/statistics/widowx_sim_cube.json
+    balance_weights: false
+    correct_action_mask: true
+    ignore_dataset_errors: false
+    split: train
+    shuffle_buffer_size: 10000
+    num_parallel_calls: 8
+    traj_transform_threads: 8
+    traj_read_threads: 8
+    max_action_future: 4
+  val:
+    dataset_mix: bridge
+    split: val
+    shuffle_buffer_size: 256
+    num_parallel_calls: 4
+    traj_transform_threads: 4
+    traj_read_threads: 4
+    data_path: ${ML_WORKSPACE}/data/widowx_stage2_v2_rlds
+  train_episode_count: 128000
+
+model_cfg: !include ${ML_WORKSPACE}/final_pj/stage2/configs/pi0_P4_model.json

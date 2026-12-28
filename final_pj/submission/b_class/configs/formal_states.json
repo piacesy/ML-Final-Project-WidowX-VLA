@@ -1,0 +1,636 @@
+{
+  "created_utc": "2026-10-15T03:56:03.509569+00:00",
+  "tasks": [
+    "widowx_spoon_on_towel",
+    "widowx_put_eggplant_in_basket"
+  ],
+  "model_seed": 42,
+  "sampling_seed": 20261015,
+  "method": "spoon: distinct default corners + independent uniform XY jitter +/-9mm for both objects; eggplant: continuous uniform source within original grid rectangle, basket target unchanged; original orientations cycle; no rollout-based selection",
+  "control_hz": 5,
+  "action_chunk": 4,
+  "success": "info.success at final time-limit step; policy exception/timeout is failure",
+  "selection": "Final step1513 chosen by user compute budget before this new manifest; development metrics were seen, so this is a fresh holdout, not an a priori choice before development",
+  "episodes": [
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_00",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 0,
+      "env_seed": 910150,
+      "init_xys": [
+        [
+          -0.2360753,
+          0.0661885
+        ],
+        [
+          -0.2291741,
+          -0.0834622
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_01",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 1,
+      "env_seed": 910151,
+      "init_xys": [
+        [
+          -0.2290999,
+          0.0819785
+        ],
+        [
+          -0.0836959,
+          -0.0715948
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865475
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_02",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 2,
+      "env_seed": 910152,
+      "init_xys": [
+        [
+          -0.0797852,
+          0.0749579
+        ],
+        [
+          -0.2286547,
+          -0.0829545
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_03",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 3,
+      "env_seed": 910153,
+      "init_xys": [
+        [
+          -0.2407605,
+          0.0838342
+        ],
+        [
+          -0.0891188,
+          -0.0776768
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865475
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_04",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 4,
+      "env_seed": 910154,
+      "init_xys": [
+        [
+          -0.2328641,
+          0.0691708
+        ],
+        [
+          -0.0935777,
+          0.0783768
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_05",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 5,
+      "env_seed": 910155,
+      "init_xys": [
+        [
+          -0.2360873,
+          -0.0810001
+        ],
+        [
+          -0.0937701,
+          -0.0730183
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865475
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_06",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 6,
+      "env_seed": 910156,
+      "init_xys": [
+        [
+          -0.0929651,
+          0.0789857
+        ],
+        [
+          -0.2285429,
+          0.0756032
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_07",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 7,
+      "env_seed": 910157,
+      "init_xys": [
+        [
+          -0.0781561,
+          0.0696704
+        ],
+        [
+          -0.0936693,
+          -0.0669937
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865475
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_08",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 8,
+      "env_seed": 910158,
+      "init_xys": [
+        [
+          -0.239101,
+          0.0808651
+        ],
+        [
+          -0.0793154,
+          -0.079541
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_spoon_on_towel_09",
+      "task": "widowx_spoon_on_towel",
+      "episode_id": 9,
+      "env_seed": 910159,
+      "init_xys": [
+        [
+          -0.2291476,
+          0.0677594
+        ],
+        [
+          -0.0934193,
+          -0.077062
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865475
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 60
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_00",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 0,
+      "env_seed": 910250,
+      "init_xys": [
+        [
+          -0.095236,
+          0.2165575
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_01",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 1,
+      "env_seed": 910251,
+      "init_xys": [
+        [
+          -0.1067374,
+          0.2120042
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0,
+          0,
+          0.3826834323650898
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_02",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 2,
+      "env_seed": 910252,
+      "init_xys": [
+        [
+          -0.1056821,
+          0.1913347
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0,
+          0,
+          -0.3826834323650898
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_03",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 3,
+      "env_seed": 910253,
+      "init_xys": [
+        [
+          -0.110876,
+          0.2194983
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_04",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 4,
+      "env_seed": 910254,
+      "init_xys": [
+        [
+          -0.1033564,
+          0.1950418
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0,
+          0,
+          0.3826834323650898
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_05",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 5,
+      "env_seed": 910255,
+      "init_xys": [
+        [
+          -0.1055228,
+          0.2118893
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0,
+          0,
+          -0.3826834323650898
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_06",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 6,
+      "env_seed": 910256,
+      "init_xys": [
+        [
+          -0.104817,
+          0.2028335
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_07",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 7,
+      "env_seed": 910257,
+      "init_xys": [
+        [
+          -0.0986265,
+          0.198341
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0,
+          0,
+          0.3826834323650898
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_08",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 8,
+      "env_seed": 910258,
+      "init_xys": [
+        [
+          -0.0984816,
+          0.2131332
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          0.9238795325112867,
+          0,
+          0,
+          -0.3826834323650898
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    },
+    {
+      "state_id": "courseB_v1_widowx_put_eggplant_in_basket_09",
+      "task": "widowx_put_eggplant_in_basket",
+      "episode_id": 9,
+      "env_seed": 910259,
+      "init_xys": [
+        [
+          -0.111273,
+          0.2035638
+        ],
+        [
+          -0.125,
+          0.025
+        ]
+      ],
+      "init_rot_quats": [
+        [
+          1.0,
+          0,
+          0,
+          0.0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "max_steps": 120
+    }
+  ]
+}

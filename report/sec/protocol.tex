@@ -1,0 +1,20 @@
+% The chart is drawn in the paper's native fonts.
+\begin{tikzpicture}[x=.01\linewidth,y=1pt,
+  box/.style={draw=ink!45,line width=.55pt,align=center,inner sep=1pt,rounded corners=1.5pt,
+              fill=lightBlue,font=\small,minimum height=34pt},
+  wt/.style={draw=ink!85,line width=.8pt,-{Stealth[length=4pt,width=4pt]}},
+  feed/.style={draw=mixTeal,densely dashed,line width=.9pt,-{Stealth[length=4pt,width=4pt]}}]
+\node[box,minimum width=.168\linewidth] (orig) at (8.8,0) {\textbf{P0 \enspace / \enspace O0}\\公开预训练权重};
+\node[box,minimum width=.238\linewidth] (first) at (38,0) {\textbf{P1 \enspace / \enspace F1}\quad Bridge 微调\\$1{,}513\times1{,}024$ 个起点};
+\node[box,minimum width=.312\linewidth] (real) at (84,0) {\textbf{P2 \enspace / \enspace F2}\quad 纯真实续训\\128,000 个真实起点};
+\node[box,minimum width=.312\linewidth,fill=lightTeal,draw=mixTeal!80] (mix) at (84,-55) {\textbf{P3 \enspace / \enspace F3}\quad 混合续训\\102,450 个真实 + 25,550 个仿真};
+\node[box,minimum width=.238\linewidth,fill=white] (base) at (38,-55) {\textbf{P4 \enspace / \enspace F4}\quad 同序短训\\128,000 个真实起点};
+\draw[wt] (orig) -- (first);
+\draw[wt] (orig.south) |- node[pos=.7,above,font=\footnotesize] {关闭增强} (base.west);
+\draw[wt] (first.east) -- node[above,font=\footnotesize] {$500\times256$} (real.west);
+\draw[wt] (58.7,0) -- (58.7,-25) -| (78,-37.6);
+\fill[ink!85] (58.7,0) circle (1.35pt);
+\node[anchor=west,font=\footnotesize] at (60,-17) {$500\times256$};
+\draw[feed] (first.south) -- (38,-27) -- (52.5,-27) -- (52.5,-55) -- (mix.west);
+\node[align=center,font=\footnotesize,text=mixTeal] at (60,-42.5) {P1 采集\\320 条训练示范};
+\end{tikzpicture}

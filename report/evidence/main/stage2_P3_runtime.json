@@ -1,0 +1,68 @@
+{
+  "setting": "stage2_P3",
+  "start_update": 0,
+  "final_update": 500,
+  "actual_global_batch": 256,
+  "world_size": 4,
+  "sample_presentations": 128000,
+  "invocation_sample_presentations": 128000,
+  "source_sample_counts": {
+    "bridge_dataset": 102450,
+    "widowx_sim_carrot": 6353,
+    "widowx_sim_spoon": 6402,
+    "widowx_sim_cube": 6369,
+    "widowx_sim_eggplant": 6426
+  },
+  "per_rank": [
+    {
+      "source_counts": {
+        "bridge_dataset": 25565,
+        "widowx_sim_carrot": 1630,
+        "widowx_sim_spoon": 1616,
+        "widowx_sim_cube": 1582,
+        "widowx_sim_eggplant": 1607
+      },
+      "peak_allocated": 43903292928,
+      "peak_reserved": 45703233536
+    },
+    {
+      "source_counts": {
+        "widowx_sim_cube": 1571,
+        "bridge_dataset": 25668,
+        "widowx_sim_spoon": 1595,
+        "widowx_sim_carrot": 1612,
+        "widowx_sim_eggplant": 1554
+      },
+      "peak_allocated": 43906954752,
+      "peak_reserved": 45722107904
+    },
+    {
+      "source_counts": {
+        "bridge_dataset": 25496,
+        "widowx_sim_eggplant": 1639,
+        "widowx_sim_cube": 1651,
+        "widowx_sim_spoon": 1616,
+        "widowx_sim_carrot": 1598
+      },
+      "peak_allocated": 43906954752,
+      "peak_reserved": 45722107904
+    },
+    {
+      "source_counts": {
+        "bridge_dataset": 25721,
+        "widowx_sim_eggplant": 1626,
+        "widowx_sim_carrot": 1513,
+        "widowx_sim_spoon": 1575,
+        "widowx_sim_cube": 1565
+      },
+      "peak_allocated": 43906954752,
+      "peak_reserved": 45722107904
+    }
+  ],
+  "init_seconds": 78.96602434758097,
+  "train_validation_save_seconds": 1848.674827510491,
+  "gpu_hours": 2.1418231696780357,
+  "main_rank_peak_allocated": 43903292928,
+  "main_rank_peak_reserved": 45703233536,
+  "completed": true
+}

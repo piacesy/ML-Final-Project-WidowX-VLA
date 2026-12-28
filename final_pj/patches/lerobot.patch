@@ -1,0 +1,23 @@
+diff --git a/lerobot/common/policies/pi0/modeling_pi0.py b/lerobot/common/policies/pi0/modeling_pi0.py
+index 85f7727..403d6f6 100644
+--- a/lerobot/common/policies/pi0/modeling_pi0.py
++++ b/lerobot/common/policies/pi0/modeling_pi0.py
+@@ -50,6 +50,7 @@ policy = PI0Policy.from_pretrained("lerobot/pi0")
+ """
+
+ import math
++import os
+ from collections import deque
+
+ import torch
+@@ -248,7 +249,9 @@ class PI0Policy(PreTrainedPolicy):
+             config.output_features, config.normalization_mapping, dataset_stats
+         )
+
+-        self.language_tokenizer = AutoTokenizer.from_pretrained("google/paligemma-3b-pt-224")
++        self.language_tokenizer = AutoTokenizer.from_pretrained(
++            os.environ.get("PI0_TOKENIZER_PATH", "google/paligemma-3b-pt-224")
++        )
+         self.model = PI0FlowMatching(config)
+
+         self.reset()

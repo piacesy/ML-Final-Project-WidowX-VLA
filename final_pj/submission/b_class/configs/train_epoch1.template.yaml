@@ -1,0 +1,39 @@
+name: course_b_epoch1
+seed: 42
+use_torch_compile: true
+use_amp: true
+use_bf16: true
+use_wandb: false
+mechanism: ddp
+global_batch_size: 1024
+per_device_batch_size: 16
+n_updates: 1513
+save_model_freq: 1513
+recovery_save_freq: 100
+log_freq: 1
+eval_freq: 1513
+eval_size: 1024
+freeze_lm_head: true
+freeze_vlm: false
+projection_only: false
+strict_checkpoint_load: true
+resume_run: false
+load_from_checkpoint: "${ML_WORKSPACE}/checkpoints/pi0-official-intact-init"
+model_cfg: !include ${SUBMISSION_DIR}/configs/model.json
+data:
+  train:
+    data_path: "${ML_WORKSPACE}/data/bridge_224"
+    dataset_mix: bridge
+    dataset_statistics_path: "${SUBMISSION_DIR}/configs/bridge_statistics.json"
+    split: train
+    shuffle_buffer_size: 200000
+    num_parallel_calls: 8
+    traj_transform_threads: 4
+    traj_read_threads: 4
+  val:
+    split: val
+    shuffle_buffer_size: 10000
+    num_parallel_calls: 4
+    traj_transform_threads: 2
+    traj_read_threads: 2
+  train_episode_count: 1550000
