@@ -2,14 +2,18 @@
 \centering\tighttable
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-模型 & T1 勺子 & T2 茄子 & 合计 & 两项均分\\
+& \multicolumn{2}{c}{$\pi_0$（P0 $\to$ P1）} & \multicolumn{2}{c}{OpenVLA（O0 $\to$ F1）}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+任务 & 抓稳 & 成功 & 抓稳 & 成功\\
 \midrule
-P0 & 0/10 & 5/10 & 5/20 & 25.0\%\\
-P1 & 4/10 & 6/10 & 10/20 & 50.0\%\\
-O0 & 3/10 & 3/10 & 6/20 & 30.0\%\\
-F1 & 0/10 & 1/10 & 1/20 & 5.0\%\\
+勺子放毛巾 & $3\to 10$ & $4\to 9$ & $21\to 3$ & $5\to 0$\\
+茄子放篮 & $4\to 24$ & $1\to 10$ & $19\to 11$ & $8\to 3$\\
+胡萝卜放盘 & $0\to 14$ & $0\to 4$ & $8\to 6$ & $2\to 0$\\
+方块堆叠 & $9\to 17$ & $4\to 3$ & $11\to 5$ & $0\to 0$\\
+\midrule
+合计 & $16\to 65$ & $9\to 26$ & $59\to 25$ & $15\to 3$\\
 \bottomrule
 \end{tabular*}
-\caption{\textbf{早期两任务清单上的配对复测。} 仅对比每个模型家族首阶段训练前后。每项只有 10 个摆位，一个回合就能使该项成功率变化 10 个百分点。}
+\caption{\textbf{Bridge 微调前后的抓稳与成功次数。} 每项任务共 30 个配对初态。抓稳指曾连续抓持至少 5 步，成功由末步状态判定，两个指标分别统计。}
 \label{tab:early}
 \end{table}

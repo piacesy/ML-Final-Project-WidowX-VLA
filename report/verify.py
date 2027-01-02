@@ -327,7 +327,7 @@ if __name__=='__main__':
                 return math.isclose(a,b,abs_tol=1e-9)
             return a==b
         assert same(load(path),report),'Unexpected mismatch in the saved report'
-    print('Verified 1280 rollouts for experiments 1-3, 1560 paired and 748 validation rollouts for experiment 4, and six videos.')
+    print('Verified 1200 paired rollouts for experiments 1-3, 1560 paired and 748 validation rollouts for experiment 4, 80 archived rollouts, and six videos.')
     for k,v in report['contrasts'].items():
         print(k,'gains / losses',v['gained'],v['lost'],'delta %.2f pp'%v['pp'])
     print('E1R/E2/E3:',[report['pooled'][g]['target'] for g in FOCUS])
