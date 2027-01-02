@@ -1,27 +1,27 @@
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/cube_offsets.png}
-\caption{\textbf{堆叠时，方块对准后仍可能移开。} 两条曲线记录了 E2 在两个摆位上执行时，绿色与黄色方块中心的水平间距。阴影标出约 24.21~mm 的水平容差范围。环境还要求高度与接触条件同时满足。}
+\caption{\textbf{堆叠过程中两个方块的水平间距。} 两条曲线对应 E2 的一次失败与一次成功。阴影表示约 24.21~mm 的水平容差范围。成功判据还包括高度与接触条件。}
 \label{fig:cube}
 \end{figure}
 
-\subsection{方块堆叠中的对准与保持}
-三个种子下，E1R、E2、E3 共评测 270 局堆叠。105 局曾触发成功信号，首次触发时夹爪均仍握着方块。环境允许夹爪接触方块，短暂对准也能触发成功。到末步只有 6 局仍然成功。
+\begin{samepage}\subsection{堆叠失败的轨迹分析}
+为分析实验三中抓稳后堆叠失败的原因，我们逐步检查了 E1R、E2 和 E3 在三个训练种子下的 270 个堆叠回合。105 个回合曾满足成功条件，首次满足时夹爪均仍抓持方块。环境判定成功时允许夹爪与方块接触。到末步仍满足成功条件的仅有 6 个回合。\par\end{samepage}
 
-回放其余 99 局，在最后一次由成功转为失败时，方块中心的水平间距均超出容差。其中 92 局仍满足高度和接触条件，74 局仍在抓持，两类有重叠。
+在其余 99 个回合中，每个回合最后一次从成功转为失败时，两个方块中心的水平间距均超出容差。其中 92 个回合仍满足高度和接触条件，74 个回合仍保持抓持，两者存在重叠。
 
-图~\ref{fig:cube} 中的失败回合在第 21 至 33 步满足成功条件。第 34 步仍在抓持，水平间距却从 22.22~mm 增至 25.67~mm，超出容差。成功回合在第 43 步对准，第 47 步发出开爪命令，末步两块方块仍然接触，相距 12.17~mm。
+图~\ref{fig:cube} 中，失败回合在第 21 至 33 步满足成功条件。第 34 步夹爪仍抓持方块，水平间距从 22.22~mm 增至 25.67~mm，超过容差。成功回合在第 43 步对齐，第 47 步发出开爪命令。末步两块方块保持接触，水平间距为 12.17~mm。
 
 \section{实验结论与局限}
-\emphhead{成功仿真示范提高了平均成功率} 固定续训预算，用成功仿真示范替换约五分之一的真实样本后，$\pi_0$ 和 OpenVLA 的四任务平均成功率分别提高 8.33 和 17.50 个百分点。两者获益最多的任务都是胡萝卜放盘。$\pi_0$ 净增的 10 次成功中有 8 次来自放盘，OpenVLA 净增的 21 次中有 11 次来自放盘。前者主要改善了抓稳后的放置，后者在更多摆位上抓稳了目标。
+\emphhead{仿真示范的收益} 在固定的续训预算下，用目标场景的成功仿真示范替换约五分之一的真实样本，$\pi_0$ 和 OpenVLA 的四任务平均成功率分别提高 8.33 和 17.50 个百分点。前者净增的 10 次成功中有 8 次来自胡萝卜放盘，后者净增的 21 次中有 11 次来自放盘。$\pi_0$ 的改善主要体现在抓稳后的放置，OpenVLA 则在更多初态下抓稳目标。
 
-\emphhead{同序训练下，两种模型各有所长} 按相同顺序学习真实示范后，$\pi_0$ 和 OpenVLA 分别完成 17 和 19 局，仅 3 局共同成功。OpenVLA 在茄子放篮上多完成 12 局，$\pi_0$ 在胡萝卜放盘和方块堆叠上各多完成 5 局。在本项目的四卡配置下，500 次更新分别耗费 2.03 和 29.12 个 GPU 小时，OpenVLA 的单步推理往返时间中位数则短 44~ms。
+\emphhead{模型差异} 当真实训练样本及顺序相同时，两种策略的成功次数接近（17 次和 19 次），共同成功的初态仅有 3 个。OpenVLA 在茄子放篮上表现较好，$\pi_0$ 在放盘和堆叠上成功次数更多。在本实验的四卡配置下，$\pi_0$ 的训练耗时较短，OpenVLA 的单步推理往返耗时中位数较短（相差 44~ms）。
 
-\emphhead{三项任务改善，堆叠仍受限} 从公开权重到最终模型，$\pi_0$ 的四任务均分从 7.5\% 升至 27.5\%，但堆叠从 4/30 降至 1/30。最终模型在 14 局抓稳胡萝卜的回合中完成了 12 次放盘，在 19 局抓稳方块的回合中却只完成了 1 次堆叠。回放表明，抓取后保持对准是堆叠的主要难点。
+\emphhead{完整训练流程与操作瓶颈} 经过 Bridge 微调和混合续训，$\pi_0$ 的四任务平均成功率从 7.5\% 升至 27.5\%。其中三项任务得到改善，堆叠成功率从 4/30 降至 1/30。在实验四的堆叠回放中，99 个曾满足成功判据但最终失败的回合均出现水平偏移。保持方块对齐是抓取后的关键难点。
 
-\emphhead{两种续训策略在不同场景中各有优势} 在胡萝卜和方块两项任务上，加入“从未抓住”或“抓稳后失败”示范的两组策略均完成 29/180 局，仅用成功仿真示范的对照组完成 31/180 局。结果不支持失败越晚、示范越有用的假设。在教师从未抓住目标的验证场景中，纯真实续训的两任务平均成功率更高。在教师抓稳后失败的场景中，混合续训的平均成功率更高，优势来自胡萝卜放盘。
+\emphhead{失败阶段的作用} 放盘与堆叠的合并成功率在两类失败示范组中均为 29/180，在仅使用成功仿真示范的对照组中为 31/180。两类失败示范的相对表现随训练种子变化。分层验证显示，在教师从未抓住目标的场景中，纯真实续训的两任务平均成功率较高。在教师抓稳后失败的场景中，混合续训的平均成功率较高，优势来自放盘。
 
-\emphhead{局限} 实验一至三各用一个训练种子，实验四仅对三组设置做了跨种子复测。每项任务覆盖四组正式布局。两种模型共用同一教师的示范，难以分离教师偏好和场景匹配的影响。结论限于仿真，尚无实机验证。
+\emphhead{研究局限} 本研究覆盖 WidowX 的四项仿真任务，每项任务使用四组正式评测布局。实验一至三采用单一训练种子，实验四对 E1R、E2 和 E3 使用三个种子。仿真示范由同一教师采集，示范中的场景分布与教师行为偏好相互关联。
 
 % With Fandol the last few lines of the discussion can already be in
 % the next page's first column. Keep the template's dimensions unchanged.
@@ -30,14 +30,14 @@
 \makeatother
 \section{复现信息与小组分工}
 \label{sec:repro}
-\emphhead{实验记录} 实验一至三共用四任务的 $10\times120$ 局配对评测。\href{\CodeURL/blob/main/report/evidence/main/two_task_states.json}{选题阶段的初态清单}及其 80 局记录单独存档，不计入四任务得分。实验四包括 13 次独立续训后的 1,560 局配对评测与固定权重的 748 局分层验证。各模型共用摆位。共核查 3,588 条执行记录，未发现执行异常。教师采集和动作回放另计。
+\emphhead{实验记录} 实验一至三共用 10 组权重在 120 个初态上的 1,200 个评测回合。\href{\CodeURL/blob/main/report/evidence/main/two_task_states.json}{选题阶段的初态清单}及 80 个回合单独存档。实验四包含 13 次独立续训后的 1,560 个评测回合，以及 P2、P3 在 374 个验证初态上的 748 个回合。共核查 3,588 条记录，执行异常为 0。教师采集与动作回放另计。
 
-\emphhead{代码与权重} \href{\CodeURL}{课程项目仓库}提供数据处理、训练和评测代码，\href{\CodeURL/blob/main/REPRODUCE.md}{复现说明}列出运行环境与实验配置。\par
+\emphhead{代码与权重} \href{\CodeURL}{项目仓库}提供数据处理、训练与评测代码。\href{\CodeURL/blob/main/REPRODUCE.md}{复现说明}列出运行环境、配置与执行命令。\par
 \url{https://github.com/piacesy/ML-Final-Project-WidowX-VLA}\par
-最终模型选用混合续训第 500 步的 P3。\href{\WeightURL}{下载完整推理权重}（6.48~GB）或访问\href{\ModelURL}{模型页面}获取配置、Bridge 统计量和加载说明。推理依赖 INT-ACT、LeRobot 与 PaliGemma 分词器。\par
+最终模型 P3 的\href{\WeightURL}{完整推理权重}大小为 6.48~GB，\href{\ModelURL}{模型页面}提供配置、Bridge 统计量与加载说明。推理依赖 INT-ACT、LeRobot 和 PaliGemma 分词器。\par
 \url{https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3}\par
 
-\emphhead{结果核查} \href{\CodeURL/tree/main/report/evidence/main}{实验一至三的记录}包含评测初态、训练记录与逐回合结果。\href{\CodeURL/tree/main/report/evidence/supplement}{实验四的记录}包含跨种子对照、分层验证和动作回放数据。\href{\CodeURL/blob/main/report/verify.py}{统计脚本}可在 CPU 上复算结果。图~\ref{fig:cases} 中的 V1 至 V6 可直接打开\href{\CodeURL/tree/main/report/videos}{对应录像}。
+\emphhead{结果复核} \href{\CodeURL/tree/main/report/evidence/main}{实验一至三的记录}包括初态、训练日志与逐回合结果。\href{\CodeURL/tree/main/report/evidence/supplement}{实验四的记录}包括多种子对照、分层验证和动作回放数据。\href{\CodeURL/blob/main/report/verify.py}{统计脚本}可在 CPU 上复算结果。图~\ref{fig:cases} 中的 V1 至 V6 分别链接至\href{\CodeURL/tree/main/report/videos}{对应录像}。
 
 \begin{table}[ht]
 \centering\tighttable
