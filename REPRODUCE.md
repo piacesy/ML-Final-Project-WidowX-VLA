@@ -9,18 +9,18 @@ python report/verify.py
 python final_pj/stage2/matched_eval_queue.py --check
 ```
 
-要求 Python ≥ 3.10，使用默认的断言设置。第一条命令重算成绩、配对得失和分层统计，与 [summary.json](report/evidence/summary.json) 对比，并校验六个 MP4。第二条命令检查两套初态清单、任务数量和开发样例。三个开发样例不计入 1,280 局主实验。
+要求 Python ≥ 3.10，使用默认的断言设置。第一条命令重算成绩、配对得失和分层统计，与 [summary.json](report/evidence/summary.json) 对比，并校验六个 MP4。第二条命令检查两套初态清单、任务数量和开发样例。三个开发样例不计入实验一至三的 1,280 局评测。
 
 | 要检查的问题 | 对应的公开记录 |
 |---|---|
 | 两个模型是否看到了相同初态 | [初始位置和姿态](report/evidence/main/stage2_states.json)、[逐局种子、重置和首帧摘要](report/evidence/main/episodes.csv) |
 | P4 与 F4 的输入顺序是否相同 | [分片号、轨迹序号、时间步](report/evidence/main/bridge_starts.csv)可还原完整索引，校验程序按原顺序计算 SHA-256 |
 | 混合训练实际使用了多少仿真数据 | [P3 各进程统计](report/evidence/main/stage2_P3_runtime.json)、[OpenVLA 监督检查](report/evidence/main/F1_F2_F3_check.json) |
-| 成功率、损失、延迟如何计算 | [主实验损失和学习率](report/evidence/main/training.csv)、[推理调用耗时](report/evidence/main/rpc_times.csv)、[各任务计分](report/evidence/main/task_results.csv) |
+| 成功率、损失、延迟如何计算 | [实验一至三的损失和学习率](report/evidence/main/training.csv)、[推理调用耗时](report/evidence/main/rpc_times.csv)、[各任务计分](report/evidence/main/task_results.csv) |
 | 失败阶段和占比如何控制 | [训练轨迹索引](report/evidence/supplement/train.json)、[匹配三元组](report/evidence/supplement/triples.json)、[抓稳时刻](report/evidence/supplement/cuts.json)、[监督量与采样清单摘要](report/evidence/supplement/training_exposure.csv) |
-| 补充结果是否跨种子一致 | [逐回合结果](report/evidence/supplement/paired_episodes.csv)、[训练损失](report/evidence/supplement/training_losses.csv)、[分层复测](report/evidence/supplement/validation_episodes.csv) |
+| 实验四的跨种子比较 | [逐回合结果](report/evidence/supplement/paired_episodes.csv)、[训练损失](report/evidence/supplement/training_losses.csv)、[分层复测](report/evidence/supplement/validation_episodes.csv) |
 
-有 NumPy 1.26.4、SciPy 1.15.3 时还能在 CPU 上重建全部 13 份补充实验采样计划。此检查不读取模型或图像。安装了 PyTorch 的环境还可检查 OpenVLA 的损失分母和梯度。
+有 NumPy 1.26.4、SciPy 1.15.3 时还能在 CPU 上重建实验四的全部 13 份采样计划。此检查不读取模型或图像。安装了 PyTorch 的环境还可检查 OpenVLA 的损失分母和梯度。
 
 ```bash
 python final_pj/stage2/verify_plans.py
@@ -39,7 +39,7 @@ bash report/build.sh
 
 ## 2. 准备训练与评测环境
 
-完整流程在 Linux 和四张约 48 GiB 显存的 GPU 上运行。单卡显存应按实际配置核验，补充实验的训练入口会等待前四张卡各有至少 46,000 MiB 可用。仿真需要可用的 NVIDIA 驱动和 Vulkan 图形支持。驱动、ICD 和动态库路径由运行环境提供。下列命令会在当前仓库下新建三个隔离环境，并从公开上游拉取固定版本。
+完整流程在 Linux 和四张约 48 GiB 显存的 GPU 上运行。单卡显存应按实际配置核验，实验四的训练入口会等待前四张卡各有至少 46,000 MiB 可用。仿真需要可用的 NVIDIA 驱动和 Vulkan 图形支持。驱动、ICD 和动态库路径由运行环境提供。下列命令会在当前仓库下新建三个隔离环境，并从公开上游拉取固定版本。
 
 ```bash
 bash final_pj/scripts/setup.sh
@@ -114,9 +114,9 @@ CUDA_VISIBLE_DEVICES='' "$TRAIN_PY" final_pj/stage2/convert_to_rlds.py \
 CUDA_VISIBLE_DEVICES='' "$TRAIN_PY" final_pj/stage2/export_shared_bridge.py
 ```
 
-转换前先检查四份 `summary_*.json` 中的成功数量和异常数。主实验只使用成功示范，失败轨迹留作补充研究。最后一步用固定种子 20261113 导出 P4、F4 共享的 128,000 个 Bridge 起点。运行 `check_openvla_masked_loss.py` 时若发现导出的索引，程序还会要求其与原始索引逐字节一致。
+转换前先检查四份 `summary_*.json` 中的成功数量和异常数。实验一的混合续训只使用成功仿真示范，实验四按抓取阶段对照成功和失败轨迹。最后一步用固定种子 20261113 导出 P4、F4 共享的 128,000 个 Bridge 起点。运行 `check_openvla_masked_loss.py` 时若发现导出的索引，程序还会要求其与原始索引逐字节一致。
 
-## 4. 主实验训练
+## 4. 实验一至三的模型训练
 
 ```bash
 "$TRAIN_PY" final_pj/stage2/pi0_runs.py P2 P3 P4 --run
@@ -128,7 +128,7 @@ bash final_pj/scripts/run_openvla_full_queue.sh
 
 - P2 和 P3 分别从 P1 出发，P4 从 P0 出发。P2、P3、P4 均更新 500 步，批量 256。模型定义见 [configs](final_pj/stage2/configs)，数据和训练模板见 [templates](final_pj/stage2/templates)。
 - OpenVLA 入口先测试断点恢复，再依次执行 F4、F1、F2、F3 的全参数 FSDP 训练。F1 的前 100 步每卡批量 4、累积 64 次，随后改成每卡 16、累积 16 次，保持全局批量 1,024。F2、F3 都读取 F1 的最终模型。每次恢复时核对输入、配置和样本位置。
-- 历史 P3 采用随机混合，四任务实际用量为 6,402、6,426、6,353、6,369。F3 的固定配额对应这次观测。若重新训练的 P3 计数发生变化，需要按新运行的来源计数重新设计对照。P1 与 F1 的样本数量和抽取规则相应，P1 的完整流式样本序列没有保存。
+- 实验一中 P3 采用随机混合，四任务实际用量为 6,402、6,426、6,353、6,369。F3 的固定配额对应这次观测。若重新训练的 P3 计数发生变化，需要按新运行的来源计数重新设计对照。P1 与 F1 的样本数量和抽取规则相应，P1 的完整流式样本序列没有保存。
 
 ## 5. 配对评测
 
@@ -144,7 +144,7 @@ bash final_pj/scripts/run_openvla_full_queue.sh
 
 每次推理只执行第一步，5 Hz 控制，茄子任务 120 步，其余 60 步。只看末步原生成功条件，策略超时和异常计失败。四任务复测逐局设置模型种子，早期两任务协议按固定顺序连续执行 20 局。每组均保存视频、逐回合信息、成功率和推理耗时。
 
-## 6. 失败阶段补充实验
+## 6. 实验四的训练与分层验证
 
 完整重训需要历史 P1、P2、P3 和教师的原始轨迹数组。P3 可从 Hugging Face 下载。原始数组和 P1、P2 等其他微调权重未随仓库分发。下列流程对历史数据规模、三元组数量和事件复放做严格检查，重新采集的示范可能无法满足这些条件。仅复核原实验时请使用第一节的 `verify_plans.py`。
 

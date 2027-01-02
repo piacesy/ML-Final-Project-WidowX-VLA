@@ -19,9 +19,9 @@
 
 \emphhead{三项任务改善，堆叠仍受限} 从公开权重到最终模型，$\pi_0$ 的四任务均分从 7.5\% 升至 27.5\%，但堆叠从 4/30 降至 1/30。最终模型在 14 局抓稳胡萝卜的回合中完成了 12 次放盘，在 19 局抓稳方块的回合中却只完成了 1 次堆叠。回放表明，抓取后保持对准是堆叠的主要难点。
 
-\emphhead{失败示范没有显示出稳定优势} 在胡萝卜和方块两项任务上，加入“从未抓住”或“抓稳后失败”示范的两组策略均完成 29/180 局，仅用成功仿真示范的对照组完成 31/180 局。结果不支持失败越晚、示范越有用的假设。固定策略后，仅调整这两类场景在验证集中的权重，就能使混合续训与纯真实续训的排名反转。
+\emphhead{失败场景的占比可改变模型排名} 在胡萝卜和方块两项任务上，加入“从未抓住”或“抓稳后失败”示范的两组策略均完成 29/180 局，仅用成功仿真示范的对照组完成 31/180 局。结果不支持失败越晚、示范越有用的假设。固定策略后，仅调整这两类场景在验证集中的权重，就能使混合续训与纯真实续训的排名反转。
 
-\emphhead{局限} 主实验只用一个训练种子，每项覆盖四组正式布局。两种模型共用同一教师的示范，难以分离教师偏好和场景匹配的影响。结论限于仿真，尚无实机验证。
+\emphhead{局限} 实验一至三各用一个训练种子，实验四仅对三组设置做了跨种子复测。每项任务覆盖四组正式布局。两种模型共用同一教师的示范，难以分离教师偏好和场景匹配的影响。结论限于仿真，尚无实机验证。
 
 % With Fandol the last few lines of the discussion can already be in
 % the next page's first column. Keep the template's dimensions unchanged.
@@ -30,14 +30,14 @@
 \makeatother
 \section{复现信息与小组分工}
 \label{sec:repro}
-\emphhead{实验记录} 主实验包括四任务 $10\times120$ 局和早期两任务 $4\times20$ 局，合计 1,280 局。补充实验包括 13 次独立续训后的 1,560 局配对复测与固定权重的 748 局分层验证。共核对 3,588 条模型执行记录，执行异常为 0。教师采集和动作回放另计。各模型共用摆位。
+\emphhead{实验记录} 实验一至三共用 1,280 条记录，包括四任务评测 $10\times120$ 局和早期两任务评测 $4\times20$ 局。实验四包括 13 次独立续训后的 1,560 局配对评测与固定权重的 748 局分层验证。各模型共用摆位。共核查 3,588 条执行记录，未发现执行异常。教师采集和动作回放另计。
 
 \emphhead{代码与权重} \href{\CodeURL}{课程项目仓库}提供数据处理、训练和评测代码，\href{\CodeURL/blob/main/REPRODUCE.md}{复现说明}列出运行环境与实验配置。\par
 \url{https://github.com/piacesy/ML-Final-Project-WidowX-VLA}\par
 最终模型选用混合续训第 500 步的 P3。\href{\WeightURL}{下载完整推理权重}（6.48~GB）或访问\href{\ModelURL}{模型页面}获取配置、Bridge 统计量和加载说明。推理依赖 INT-ACT、LeRobot 与 PaliGemma 分词器。\par
 \url{https://huggingface.co/funny-ice/ML-Final-Project-WidowX-VLA-Pi0-P3}\par
 
-\emphhead{结果核查} \href{\CodeURL/tree/main/report/evidence/main}{主实验记录}包含评测初态、训练记录与逐回合结果。\href{\CodeURL/tree/main/report/evidence/supplement}{补充实验记录}包含跨种子对照、分层验证和动作回放数据。\href{\CodeURL/blob/main/report/verify.py}{统计脚本}可在 CPU 上复算结果。图~\ref{fig:cases} 中的 V1 至 V6 可直接打开\href{\CodeURL/tree/main/report/videos}{对应录像}。
+\emphhead{结果核查} \href{\CodeURL/tree/main/report/evidence/main}{实验一至三的记录}包含评测初态、训练记录与逐回合结果。\href{\CodeURL/tree/main/report/evidence/supplement}{实验四的记录}包含跨种子对照、分层验证和动作回放数据。\href{\CodeURL/blob/main/report/verify.py}{统计脚本}可在 CPU 上复算结果。图~\ref{fig:cases} 中的 V1 至 V6 可直接打开\href{\CodeURL/tree/main/report/videos}{对应录像}。
 
 \begin{table}[ht]
 \centering\tighttable
@@ -45,7 +45,7 @@
 \toprule
 工作方向 & 主要工作\\
 \midrule
-实验设计 & 设计配对实验并冻结协议，对齐训练预算，核对主实验的 1,280 个回合。\\
+实验设计 & 设计配对实验并冻结协议，对齐训练预算，核对实验一至三的 1,280 条记录。\\
 \addlinespace[3pt]
 仿真示范 & 采集并筛选 400 条成功示范，整理案例视频和复现说明。\\
 \addlinespace[3pt]
